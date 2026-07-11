@@ -31,7 +31,104 @@
 7. Binary release、第三方工具、vendor SDK、歷史封包應用 artifact storage 管理，不應無限制混入 source tree。
 8. 每個整改動作都應可追溯、可回復、可驗證。
 
-## 4. Audit 必須輸出的內容
+## 4. 高層次組織重構原則
+
+當專案已完成 P0 到 P2 的基本清理，且短期沒有急迫功能開發壓力時，可以進入高層次組織重構。此階段的目的不是單純美化目錄，而是讓專案成為可交接、可審查、可重建、可複製為其他專案樣板的產品專案。
+
+高層次重構必須回答五個問題：
+
+1. 這個專案是什麼？
+2. 可維護 source 在哪裡？
+3. 交付物與 artifact 在哪裡？
+4. 如何重建、測試、release 與交付？
+5. 哪些內容是歷史資料，哪些內容是目前工作入口？
+
+### 4.1 Root 是入口，不是倉庫
+
+Root 目錄應保留最小、穩定、可預測的入口資訊。一般只應保留：
+
+1. `README.md`、`.gitignore`、license 或必要 manifest。
+2. 主要 source 入口，例如 `src/`、`firmware/`、`include/`。
+3. 正式文件入口，例如 `docs/`。
+4. 可重複執行的腳本入口，例如 `scripts/`。
+5. 工具 source，例如 `tools-src/`。
+6. artifact index，例如 `artifacts-index/`。
+
+Root 不應長期承擔 artifact storage、vendor download cache、工具 binary 工作區、草稿筆記、客戶文件散落目錄等角色。若因歷史或交付需要暫時保留，必須在 README 或 index 中標註為 legacy / transition placement。
+
+### 4.2 可建置性高於目錄美觀
+
+任何會影響 build、release、subtree、CI、Keil/uVision、vendor SDK、relative include path、內部發布腳本的搬移，都不得只因目錄比較漂亮就直接執行。
+
+對 firmware、embedded、hardware-bound 專案尤其適用：
+
+1. Active firmware source root 未經驗證不得搬移或改名。
+2. 如需搬移，必須先由 Project Owner 或負責工程師驗證 build、release packaging、debug/download、subtree publish 等流程。
+3. 未驗證前，優先補 README、build note、architecture note，而不是改 source path。
+4. 若搬移後無法建立乾淨驗證流程，應保留原路徑並以文件解釋 legacy 命名。
+
+### 4.3 Source 是核心，artifact 是可追溯資產
+
+Source 應清楚、可 review、可 build。Artifact 應可取得、可驗證、可追溯，但不應干擾 source tree。
+
+判斷準則：
+
+1. 可修改、可維護、可 review 的內容進 Git。
+2. 可重建或外部提供的 binary/package 進 artifact 管理。
+3. Artifact 不靠「放在 root 看得到」來保存，而靠 index、checksum、保存位置、用途、責任歸屬保存。
+4. 若 artifact 仍需留在專案 working tree，建議集中在 `local-artifacts/` 或等效的 ignored artifact cache。
+
+### 4.4 文件要有層級
+
+文件整改不是把 Markdown 集中在一起，而是建立知識層級。
+
+建議分工：
+
+1. `README.md`：第一次進專案的人要看的入口。
+2. `docs/index.md`：所有文件的導覽。
+3. `docs/project/`：產品、專案背景、架構總覽。
+4. `docs/customer/`：客戶提供或客戶相關文件。
+5. `docs/manuals/`：本專案產出的正式手冊。
+6. `docs/outgoing-reports/`：正式發出報告。
+7. `docs/engineering-notes/`：工程研究、實驗、debug、descriptor notes。
+8. `artifacts-index/`：artifact inventory，不取代文件內容。
+
+### 4.5 命名要穩定、可預測、可 script
+
+新增路徑建議採用 lower-kebab-case。歷史路徑若短期不能搬，應標註為 legacy。命名取捨順序如下：
+
+1. 清楚表達用途。
+2. 避免空白。
+3. 避免大小寫混用。
+4. 避免 vendor、project、tool、artifact 類型混在同一層。
+5. 不為了命名一致性破壞 build 或外部流程。
+
+### 4.6 每一步都要可回復、可驗收
+
+高層次重構必須分階段。每階段應具備：
+
+1. 明確目的。
+2. 明確搬移/新增/刪除清單。
+3. 獨立 commit。
+4. 驗收指令。
+5. rollback 邊界。
+6. Project Owner 決策紀錄。
+
+每階段至少檢查：
+
+1. `git status --short`
+2. `git status --short --ignored`
+3. `git diff --check`
+4. `git ls-files -ci --exclude-standard`
+5. Markdown 相對連結。
+6. artifact index path 與 checksum 抽查。
+7. 常見敏感字串，例如 password、token、secret、private key、pfx、pem、key。
+
+### 4.7 ProjectSchema 不作為 artifact storage
+
+`ProjectSchema` 只保存規則、診斷、計畫、決策與紀錄。即使進行高層次重構，也不得把被整改專案的工具、文件、release package、vendor downloads、firmware archive 或 artifact 本體放入 `ProjectSchema`。
+
+## 5. Audit 必須輸出的內容
 
 每次 audit 至少應產出下列資訊：
 
@@ -51,7 +148,7 @@
 14. 待 Project Owner 確認事項。
 15. 建議整改後的目標目錄結構。
 
-## 5. 嚴禁直接執行的行為
+## 6. 嚴禁直接執行的行為
 
 在 Project Owner 尚未確認前，不得直接執行下列動作：
 
@@ -65,7 +162,7 @@
 
 若必須進行刪除或不可逆操作，應先完成備份、列出清單、取得 Project Owner 明確同意，並保留執行紀錄。
 
-## 6. 問題分級規則
+## 7. 問題分級規則
 
 ### P0：立即阻止風險擴大
 
@@ -170,7 +267,7 @@ P4 整改規則：
 6. 整改後應檢查 README 與 Markdown 文件中的相對連結，確保不再指向已移除、改名或改分類的 artifact。
 7. 同 hash 文件仍需確認角色：若一份是 canonical 文件，另一份是工具包或客戶交付包的隨附文件，不得只因內容相同就直接刪除，應先決定正本與隨附副本策略。
 
-## 7. Repository 保留與排除準則
+## 8. Repository 保留與排除準則
 
 ### 建議保留在 Git
 
@@ -211,7 +308,7 @@ P4 整改規則：
 2. `artifacts-index/`：保存工具 binary 或 release package 的版本、用途、checksum、保存位置。
 3. 外部 artifact storage 或專案指定工具區：保存 `.exe`、`.dll`、`.zip`、`.7z` 等工具交付物。
 
-## 8. Artifact 管理規則
+## 9. Artifact 管理規則
 
 任何不適合放入 Git、但仍有保存價值的檔案，應納入 artifact 管理。
 
@@ -241,7 +338,7 @@ artifacts-index/
 
 若專案不使用 Git LFS 或 release storage，至少應在 README 或 `artifacts-index/` 中清楚描述外部檔案位置。
 
-## 9. 建議目標目錄結構
+## 10. 建議目標目錄結構
 
 一般專案可參考下列結構，並依語言、平台或產品型態調整：
 
@@ -281,7 +378,7 @@ project-root/
 5. `third_party/` 放必要 vendor source 或版本說明，不放無限制下載包。
 6. `artifacts-index/` 放外部 artifact 索引，不放 artifact 本體，除非專案明確採用 Git LFS。
 
-## 10. 標準整改流程
+## 11. 標準整改流程
 
 ### 第一階段：凍結與備份
 
@@ -322,7 +419,7 @@ project-root/
 4. 驗證 README 與 docs index 能引導新人。
 5. 重新執行 audit，確認檔案數、容量、重複檔案與 Git 狀態改善。
 
-## 11. Project Owner 必須確認的事項
+## 12. Project Owner 必須確認的事項
 
 整改前至少確認：
 
@@ -337,7 +434,7 @@ project-root/
 9. 哪些歷史資料有法務、客戶、維修或量產追溯需求？
 10. 誰負責核准刪除、移動與 release 策略？
 
-## 12. 整改完成標準
+## 13. 整改完成標準
 
 一個專案完成整改後，應符合下列條件：
 
@@ -352,7 +449,7 @@ project-root/
 9. Project Owner 已確認保留與移除策略。
 10. 已重新產出整改後 audit 報告。
 
-## 13. 建議輸出文件
+## 14. 建議輸出文件
 
 每個專案整改至少應產出：
 
@@ -363,7 +460,7 @@ project-root/
 5. `docs/index.md`：文件入口。
 6. 更新後的 `README.md`。
 
-## 14. 預設採納策略
+## 15. 預設採納策略
 
 若 Project Owner 沒有額外要求，預設採用「保守分階段清理」：
 
