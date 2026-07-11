@@ -1,0 +1,377 @@
+﻿# ProjectSchema v0.0 - Project Audit 與整改規則
+
+## 1. 文件定位
+
+`ProjectSchema-v0.0.md` 是所有專案進行 audit、整理與整改時的通用規則。任何專案在進行目錄重整、Git 清理、release 整理、文件歸檔、敏感資料隔離或 generated artifacts 清除前，都應先依照本規則完成盤點、分級、確認與執行。
+
+本文件不是單一專案報告，而是整改流程的標準。每個被 audit 的專案應另行產出自己的 `Audit-Report.md` 或等效報告，並以本規則判定問題等級與整改順序。
+
+## 2. ProjectSchema 工作目錄注意事項
+
+`ProjectSchema` 專案只保存整改規則、流程文件、audit 報告、整改計畫、決策清單與執行紀錄等治理文件。除整改中的暫存報告與清單外，不得存放任何被整改專案的實際資產。
+
+不得放入 `ProjectSchema` 的內容包含：
+
+1. 被整改專案的工具程式、測試程式、driver、installer、executable、DLL。
+2. 被整改專案的 release package、壓縮備份、firmware binary、artifact。
+3. 被整改專案的客戶文件、vendor SDK、外部資料、量產或維修工具。
+4. 被整改專案的 log、runtime cache、WebView profile、build output。
+5. 任何為了整理方便而暫時搬出的專案檔案本體。
+
+若整改需要保存工具、壓縮備份或 artifact，應放在被整改專案自己的 artifact 區、指定的外部儲存位置，或由 Project Owner 指定的專案歸屬位置。`ProjectSchema` 只記錄其路徑、版本、checksum、用途與處理決策。
+
+## 3. 核心原則
+
+1. 先盤點，再整改。
+2. 先備份，再搬移或刪除。
+3. 先定義 Git 邊界，再整理實體目錄。
+4. 先處理安全與資料外洩風險，再處理美觀與命名問題。
+5. 不把 runtime cache、build output、log、個人 IDE 狀態、私鑰、暫存檔視為專案資產。
+6. Repository 應保存可維護的原始碼、核心文件、建置腳本、版本索引與可重建資訊。
+7. Binary release、第三方工具、vendor SDK、歷史封包應用 artifact storage 管理，不應無限制混入 source tree。
+8. 每個整改動作都應可追溯、可回復、可驗證。
+
+## 4. Audit 必須輸出的內容
+
+每次 audit 至少應產出下列資訊：
+
+1. 專案路徑與 audit 日期。
+2. 目錄樹，必要時可省略 `.git`、`node_modules`、大型 cache 內部細節，但需明確標註。
+3. 檔案總數、目錄總數、總容量。
+4. 各副檔名統計。
+5. 各類型檔案統計，例如 source、document、binary、archive、generated artifact、runtime data。
+6. Top-level directory 的檔案數與容量。
+7. 最大檔案清單。
+8. 重複檔案清單，建議使用 hash 比對。
+9. Git 狀態：tracked、untracked、ignored、tracked-but-ignored。
+10. 可能過期、重複、無用途或 generated 的檔案。
+11. 可能敏感資料。
+12. 目前目錄存在的問題。
+13. 依重要性排序的整改建議。
+14. 待 Project Owner 確認事項。
+15. 建議整改後的目標目錄結構。
+
+## 5. 嚴禁直接執行的行為
+
+在 Project Owner 尚未確認前，不得直接執行下列動作：
+
+1. 刪除檔案或目錄。
+2. 改寫 Git history。
+3. 執行 `git reset --hard`、強制 checkout、強制 clean。
+4. 移除 release package、firmware binary、測試工具或 vendor SDK 的唯一副本。
+5. 移除可能仍具法律、量產、維修或客訴追蹤價值的歷史資料。
+6. 將敏感資料推送到遠端 repository。
+7. 將大型 binary、cache、log 直接加入 Git 追蹤。
+
+若必須進行刪除或不可逆操作，應先完成備份、列出清單、取得 Project Owner 明確同意，並保留執行紀錄。
+
+## 6. 問題分級規則
+
+### P0：立即阻止風險擴大
+
+P0 是最高優先級。只要涉及安全、外洩、私密資料、不可回復風險，就應先處理。
+
+常見 P0 項目：
+
+1. `.pfx`、private key、token、password、credential、license key。
+2. Browser profile、WebView2 profile、Login Data、Cookies、History、Local Storage。
+3. 包含使用者個資、客戶資料、內部機密的 log 或資料檔。
+4. 已被推送到遠端的敏感檔案。
+5. 可能影響量產或客戶交付的唯一 release 資料未備份。
+
+P0 整改規則：
+
+1. 先隔離與標記，不急著刪除。
+2. 確認是否已進入 Git history 或遠端。
+3. 若 credential 已外流，需輪替或作廢。
+4. 新增 ignore 規則，阻止同類資料再次進入 repository。
+5. 建立 incident note，記錄發現位置、風險、處理方式與後續責任人。
+
+### P1：建立版本控管邊界
+
+P1 是 repository 可維護性的核心。若 Git 追蹤邊界不清，後續任何整理都容易反覆失控。
+
+常見 P1 項目：
+
+1. `.gitignore` 已忽略但仍被 Git 追蹤的檔案。
+2. 大量 untracked 或 ignored 檔案長期堆在專案目錄。
+3. source code、release binary、cache、log、vendor package 混放。
+4. build output 被提交到 Git。
+5. 個人 IDE 狀態或機器路徑被提交。
+
+P1 整改規則：
+
+1. 定義哪些檔案應被 Git 追蹤。
+2. 定義哪些檔案只應存在本機 workspace。
+3. 定義哪些檔案應移到 artifact storage。
+4. 對不該追蹤但已追蹤的檔案，優先使用 `git rm --cached`，避免直接刪本機資料。
+5. 補強 `.gitignore`，但要理解 `.gitignore` 不會自動停止追蹤既有檔案。
+
+### P2：整理 release、package 與工具交付物
+
+P2 目標是讓 release 可追溯、可下載、可驗證，而不是在 repository 內複製多份。
+
+常見 P2 項目：
+
+1. 多版 release folder 與 `.zip`、`.7z`、`.rar` 同時存在。
+2. 壓縮包與解壓後目錄並存。
+3. 測試工具 executable 與 source code 混放。
+4. release 命名混亂，例如 `final`、`new`、`test`、`update`、`copy`、`(1)`、`(2)`。
+5. 不知道哪個版本是 canonical release。
+
+P2 整改規則：
+
+1. 每個 release 必須有版本號、日期、內容說明、checksum、來源或 artifact 路徑。
+2. 每個版本只保留一種 canonical 交付型態。
+3. 歷史 release 應移到 artifact storage 或封存區。
+4. Git 中只保留 release index、release note、checksum 與取得方式。
+5. 命名應使用一致格式，例如 `product-vX.Y.Z` 或 `product-YYYYMMDD-vX.Y.Z`。
+6. Release package password、解壓密碼、下載 credential 不應以明文寫入公開或可能推送遠端的 repository；release index 可記錄「credential stored in release email / artifact system」等取得方式。
+
+### P3：整理 source tree 與 generated artifacts
+
+P3 目標是讓 source tree 可乾淨 checkout、可重建、可 review。
+
+常見 P3 項目：
+
+1. `obj/`、`build/`、`dist/`、`out/`、`Debug/`、`Release/` build output。
+2. `.o`、`.d`、`.crf`、`.axf`、`.map`、`.lnp`、`.dep`、`.pdb`、build log。
+3. firmware `.hex`、`.bin` 混在 source build output 中。
+4. IDE user state，例如 `.uvguix.*`、`.user`、`.suo`、`.vcxproj.user`。
+5. temporary file、backup file、cache file。
+
+P3 整改規則：
+
+1. Generated artifacts 原則上不進 Git。
+2. 若 binary 是正式交付物，應移到 release artifact 流程，而不是保留在 build output 目錄。
+3. 保留可重建 generated output 的 script、project file、toolchain version 說明。
+4. IDE project file 可保留；個人 user state 應排除。
+5. 清理後必須驗證 clean checkout 可建置或至少可依文件取得必要工具。
+
+### P4：整理文件、log 與知識庫
+
+P4 目標是讓新人能理解專案，讓文件有 canonical 入口。
+
+常見 P4 項目：
+
+1. 文件分散於 root、notebook、document、external、release folder。
+2. 同一份 PDF、Word、PowerPoint 有多個 copy。
+3. 檔名含 `(1)`、`copy`、`new`、`old`、`final-final`。
+4. 測試 log、校正 log、一次性 CSV 長期堆在 repository。
+5. README 未指向實際使用的文件。
+
+P4 整改規則：
+
+1. 建立 `docs/index.md` 作為文件入口。
+2. 文件依主題分類，例如 hardware、firmware、calibration、manufacturing、test-tools、vendor。
+3. 重複文件只保留 canonical copy，其餘移到 archive 或刪除前先備份。
+4. log 若是證據，整理成報告；若只是 runtime output，移出 Git。
+5. README 應簡潔說明專案用途、建置方式、release 取得方式與文件入口。
+6. 整改後應檢查 README 與 Markdown 文件中的相對連結，確保不再指向已移除、改名或改分類的 artifact。
+7. 同 hash 文件仍需確認角色：若一份是 canonical 文件，另一份是工具包或客戶交付包的隨附文件，不得只因內容相同就直接刪除，應先決定正本與隨附副本策略。
+
+## 7. Repository 保留與排除準則
+
+### 建議保留在 Git
+
+1. Source code。
+2. Header、interface、schema、configuration source。
+3. Build script、release script、automation script。
+4. 小型且必要的 project file。
+5. README、architecture、design note、operation guide。
+6. Release history、checksum list、artifact index。
+7. 必要且可審查的小型 sample data。
+8. Third-party dependency 的版本與來源說明。
+9. 自製工具程式的 source code、Makefile、script 與必要說明文件。
+
+### Root 目錄與 scripts 規則
+
+專案 root 應保留最小入口資訊，例如 `README.md`、主要設定檔、授權文件與必要的 project manifest。純指令型 helper，例如 git remote/subtree 操作、release packing helper、build helper、檢查腳本，應放在 `scripts/`，並由 README 或 docs index 指向；避免將一次性批次檔長期散落在 root。
+
+### 原則上不保留在 Git
+
+1. Build output。
+2. Runtime cache。
+3. Browser/WebView profile。
+4. Log 與一次性測試輸出。
+5. 壓縮包與解壓後 folder 的重複副本。
+6. 大型 binary installer 或 executable。
+7. Vendor SDK 原始下載包與完整展開目錄的重複副本。
+8. Credential、private key、certificate private key。
+9. 個人 IDE 狀態與機器專屬設定。
+10. 自製工具程式編譯後產生的 `.exe`、`.dll`、runtime package；這些應由工具所屬專案的 artifact 區或外部儲存位置管理。
+
+### 自製工具程式規則
+
+自製工具程式屬於其原專案資產，不屬於 `ProjectSchema`。整改時應保留可維護的 source/script，並將編譯後 binary、DLL、壓縮封包、工具 release 視為 artifact 管理。
+
+若工具仍需維護，建議採用下列分流：
+
+1. `tools-src/`：保存工具 source code、Makefile、build script、README。
+2. `artifacts-index/`：保存工具 binary 或 release package 的版本、用途、checksum、保存位置。
+3. 外部 artifact storage 或專案指定工具區：保存 `.exe`、`.dll`、`.zip`、`.7z` 等工具交付物。
+
+## 8. Artifact 管理規則
+
+任何不適合放入 Git、但仍有保存價值的檔案，應納入 artifact 管理。
+
+Artifact 至少應記錄：
+
+1. 檔名。
+2. 版本。
+3. 日期。
+4. 用途。
+5. 來源。
+6. SHA-256 checksum。
+7. 保存位置。
+8. 責任人。
+9. 是否為正式交付物。
+10. 是否可公開或只能內部使用。
+
+建議建立下列索引：
+
+```text
+artifacts-index/
+|-- releases.md
+|-- vendor-tools.md
+|-- test-tools.md
+|-- firmware-binaries.md
+`-- checksums.md
+```
+
+若專案不使用 Git LFS 或 release storage，至少應在 README 或 `artifacts-index/` 中清楚描述外部檔案位置。
+
+## 9. 建議目標目錄結構
+
+一般專案可參考下列結構，並依語言、平台或產品型態調整：
+
+```text
+project-root/
+|-- README.md
+|-- docs/
+|   |-- index.md
+|   |-- architecture/
+|   |-- hardware/
+|   |-- firmware/
+|   |-- software/
+|   |-- manufacturing/
+|   |-- calibration/
+|   `-- test-tools/
+|-- src/
+|-- include/
+|-- firmware/
+|-- scripts/
+|-- tools-src/
+|-- tests/
+|-- third_party/
+|   `-- README.md
+|-- artifacts-index/
+|   |-- releases.md
+|   |-- vendor-tools.md
+|   `-- checksums.md
+`-- .gitignore
+```
+
+原則：
+
+1. `src/`、`firmware/`、`include/` 放可維護原始碼。
+2. `docs/` 放 canonical 文件。
+3. `scripts/` 放可重複執行的建置、檢查、release script。
+4. `tools-src/` 放工具原始碼，不放大型工具 binary。
+5. `third_party/` 放必要 vendor source 或版本說明，不放無限制下載包。
+6. `artifacts-index/` 放外部 artifact 索引，不放 artifact 本體，除非專案明確採用 Git LFS。
+
+## 10. 標準整改流程
+
+### 第一階段：凍結與備份
+
+1. 暫停新增 binary、package、cache、log 到 repository。
+2. 建立完整備份。
+3. 匯出 tracked、untracked、ignored、tracked-but-ignored 清單。
+4. 匯出大型檔案與重複檔案清單。
+5. 確認遠端 repository 狀態。
+
+### 第二階段：分類與決策
+
+1. 將問題依 P0 到 P4 分級。
+2. 找出 canonical release 與 canonical 文件。
+3. 找出必須長期保存的歷史資料。
+4. 找出可重建、可丟棄、可移出 Git 的 generated artifacts。
+5. 列出待 Project Owner 確認事項。
+
+### 第三階段：修正 Git 邊界
+
+1. 更新 `.gitignore`。
+2. 使用 `git rm --cached` 移除不該追蹤的檔案。
+3. 不直接刪除本機副本，除非已確認備份與責任歸屬。
+4. 確認 `git status` 變乾淨且合理。
+
+### 第四階段：實體目錄重整
+
+1. 將 release package 移到 artifact storage。
+2. 將工具 binary 移到 artifact storage 或本機工具區。
+3. 將 vendor SDK 轉為 third-party index 或受控 vendor source。
+4. 將文件集中到 `docs/`。
+5. 將 log 與一次性測試資料移出 repository 或整理為報告。
+
+### 第五階段：驗證
+
+1. 從乾淨 checkout 驗證專案可讀、可建置或可依文件復原環境。
+2. 驗證 release artifact 可取得且 checksum 正確。
+3. 驗證必要工具可取得。
+4. 驗證 README 與 docs index 能引導新人。
+5. 重新執行 audit，確認檔案數、容量、重複檔案與 Git 狀態改善。
+
+## 11. Project Owner 必須確認的事項
+
+整改前至少確認：
+
+1. 目前正式版本是什麼？
+2. 哪些 release 必須保存？保存多久？
+3. 哪些工具是量產、維修、測試必要工具？
+4. Vendor SDK 是否要完整保存？保存位置在哪？
+5. 是否存在敏感資料？是否曾推送遠端？
+6. Artifact storage 使用哪個位置或系統？
+7. Clean checkout 是否必須能直接 build？還是允許依文件下載工具後 build？
+8. 哪些文件是 canonical 文件？
+9. 哪些歷史資料有法務、客戶、維修或量產追溯需求？
+10. 誰負責核准刪除、移動與 release 策略？
+
+## 12. 整改完成標準
+
+一個專案完成整改後，應符合下列條件：
+
+1. `git status` 沒有不明大量 untracked / ignored 雜訊。
+2. `.gitignore` 與實際追蹤狀態一致。
+3. Source tree 不含明顯 build output、runtime cache、browser profile。
+4. 敏感資料已移除、隔離或輪替。
+5. Release 與 artifact 有索引、版本、checksum 與保存位置。
+6. 文件有入口，README 指向正確位置。
+7. 重複檔案已被移除、合併或標註原因。
+8. 新人可根據 README/docs 取得工具、建置、測試或找到 release。
+9. Project Owner 已確認保留與移除策略。
+10. 已重新產出整改後 audit 報告。
+
+## 13. 建議輸出文件
+
+每個專案整改至少應產出：
+
+1. `Audit-Report.md`：原始盤點報告。
+2. `Cleanup-Plan.md`：整改計畫與確認事項。
+3. `Cleanup-Log.md`：實際執行紀錄。
+4. `artifacts-index/checksums.md`：外部 artifact checksum。
+5. `docs/index.md`：文件入口。
+6. 更新後的 `README.md`。
+
+## 14. 預設採納策略
+
+若 Project Owner 沒有額外要求，預設採用「保守分階段清理」：
+
+1. 不在第一輪刪檔。
+2. 先備份與 inventory。
+3. 先處理 P0 與 P1。
+4. Release、vendor SDK、工具 binary 先移到 artifact 管理，不直接捨棄。
+5. Git repository 回歸 source、docs、script、metadata 的角色。
+6. 每階段完成後重新檢查，再進下一階段。
+
+此策略風險最低，適合多數已有歷史包袱、交付資料混雜、責任歸屬尚未完全清楚的專案。

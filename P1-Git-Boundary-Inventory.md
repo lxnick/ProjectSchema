@@ -1,0 +1,697 @@
+﻿# P1 Git 邊界 Inventory - gamepad-32f247
+
+- 目標專案：`C:\Project\gamepad-32f247`
+- 更新時間：2026-07-09 18:52:05 +08:00
+
+## Tracked-but-ignored full list
+
+- 無。
+
+## Current git status --short
+
+- `M  .gitignore`
+- `A  "F7H Manual/F7H_Uart_Guide.pdf"`
+- `A  "F7H Manual/F7H_update_image_SOP_V1.0.pdf"`
+- `A  "F7H Manual/QCI_F7H_Development_Fixture_20251106_20260108.pdf"`
+- `A  "F7H Manual/connect-to-wifi.md"`
+- `A  artifacts-index/documents.md`
+- `A  artifacts-index/tools.md`
+- `D  at-2526-CalCenter/at-2526-calcenter.exe`
+- `D  at-2526-CalCenter/libhidapi-0.dll`
+- `D  at-2526-Version/libhidapi-0.dll`
+- `A  document/outgoing-reports/AT-2526-Calibrate.pptx`
+- `A  document/outgoing-reports/AT-2526-MFG-spec.pptx`
+- `A  document/outgoing-reports/AT-2526-binding.pptx`
+- `R  at-2526-CalCenter/Makefile -> tools-src/at-2526-CalCenter/Makefile`
+- `R  at-2526-CalCenter/at-2526-calcenter.c -> tools-src/at-2526-CalCenter/at-2526-calcenter.c`
+- `R  at-2526-CalCenter/test.bat -> tools-src/at-2526-CalCenter/test.bat`
+- `A  tools-src/at-2526-CalRadius/Makefile`
+- `A  tools-src/at-2526-CalRadius/at-2526-calcenter.c`
+- `A  tools-src/at-2526-CalRadius/at-2526-calradius.c`
+- `A  tools-src/at-2526-CalRadius/test.bat`
+- `R  at-2526-Version/Makefile -> tools-src/at-2526-Version/Makefile`
+- `R  at-2526-Version/at-2526-version.c -> tools-src/at-2526-Version/at-2526-version.c`
+- `R  at-2526-Version/test.bat -> tools-src/at-2526-Version/test.bat`
+
+## Ignored entries/files full list
+
+- `AT-2526_Xbox360_Tester/AT-2526_Xbox360_Tester_x64_v1.21.zip`
+- `AT-2526_Xbox360_Tester/AT2526_FullFunction_Tester_Manual.pdf`
+- `AllKeyTest/AT2526_AllKeyTest_v1.4.2_20260313.7z`
+- `INF/01-inf2cat.bat`
+- `INF/02-sign.bat`
+- `INF/03-signtool.bat`
+- `INF/04-instal.bat`
+- `INF/05-view.bat`
+- `INF/06--01-reinistall.bat`
+- `INF/06-02-reinstall.bat`
+- `INF/07-reg.bat`
+- `INF/LabTestCert-IF0.cer`
+- `INF/LabTestCert-IF0.pfx`
+- `INF/at-2526-04f2-winusb.cat`
+- `INF/at2526-04f2-if0.inf`
+- `INF/at2526-04f2-install.bat`
+- `INF/inf-v0/at-2526-04f2-winusb.cat`
+- `INF/inf-v0/at2526-04f2-if0.inf`
+- `INF/inf-v1/at2526-04f2-if0.inf`
+- `Linux/SonixFlasherC.7z`
+- `Linux/SonixFlasherC/`
+- `Linux/at-2526-CalCenter.7z`
+- `Linux/at-2526-CalCenter/Makefile`
+- `Linux/at-2526-CalCenter/at-2526-calcenter.c`
+- `Linux/at-2526-CalCenter/at-2526-calcenter.exe`
+- `Linux/at-2526-CalCenter/libhidapi-0.dll`
+- `Linux/at-2526-CalCenter/test.bat`
+- `Linux/at-2526-Version.7z`
+- `Linux/at-2526-Version/Makefile`
+- `Linux/at-2526-Version/at-2526-version.c`
+- `Linux/at-2526-Version/at-2526-version.exe`
+- `Linux/at-2526-Version/libhidapi-0.dll`
+- `Linux/at-2526-Version/test.bat`
+- `Read_Joystick_Trigger_Start_ADC/HID_Tester.exe`
+- `Read_Joystick_Trigger_Start_ADC/HID_Tester.ini`
+- `Release/GameControllerToolbox-1.2.1.exe`
+- `Release/TEST/flash-at2526-1.3.4.7z`
+- `Release/TEST/flash-at2526-1.3.4/flash-at2526-1.3.4/AT2526-FW-1.3.4.bin`
+- `Release/TEST/flash-at2526-1.3.4/flash-at2526-1.3.4/at-2526-calcenter.exe`
+- `Release/TEST/flash-at2526-1.3.4/flash-at2526-1.3.4/at-2526-version.exe`
+- `Release/TEST/flash-at2526-1.3.4/flash-at2526-1.3.4/libhidapi-0.dll`
+- `Release/TEST/flash-at2526-1.3.4/flash-at2526-1.3.4/sonixflasher.exe`
+- `Release/TEST/flash-at2526-1.3.4/flash-at2526-1.3.4/upgrade-2526.bat`
+- `Release/flash-at2526-1.2.0.7z`
+- `Release/flash-at2526-1.2.0/AT2526-FW-1.2.0.bin`
+- `Release/flash-at2526-1.2.0/AT2526-FW-1.2.0.hex`
+- `Release/flash-at2526-1.2.0/GameControllerToolbox-1.2.0.exe`
+- `Release/flash-at2526-1.2.1.7z`
+- `Release/flash-at2526-1.2.1/AT2526-FW-1.2.1.bin`
+- `Release/flash-at2526-1.2.1/AT2526-FW-1.2.1.hex`
+- `Release/flash-at2526-1.2.1/GameControllerToolbox-1.2.1.exe`
+- `Release/flash-at2526-1.2.2-package.7z`
+- `Release/flash-at2526-1.2.2-package/AT2526-FW-1.2.2.bin`
+- `Release/flash-at2526-1.2.2-package/AT2526-FW-1.2.2.hex`
+- `Release/flash-at2526-1.2.2-package/at-2526-flash.bat`
+- `Release/flash-at2526-1.2.2-package/libhidapi-0.dll`
+- `Release/flash-at2526-1.2.2-package/sonixflasher.exe`
+- `Release/flash-at2526-1.2.2.7z`
+- `Release/flash-at2526-1.2.2/AT-2526-Calibration-Command.md`
+- `Release/flash-at2526-1.2.2/AT2526-FW-1.2.2.bin`
+- `Release/flash-at2526-1.2.2/AT2526-FW-1.2.2.hex`
+- `Release/flash-at2526-1.2.2/at-2526-flash.bat`
+- `Release/flash-at2526-1.2.2/libhidapi-0.dll`
+- `Release/flash-at2526-1.2.2/sonixflasher.exe`
+- `Release/flash-at2526-1.2.2/version.txt`
+- `Release/flash-at2526-1.3.1.7z`
+- `Release/flash-at2526-1.3.1/AT-2526-Calibration-Command.md`
+- `Release/flash-at2526-1.3.1/AT2526-FW-1.3.1.bin`
+- `Release/flash-at2526-1.3.1/AT2526-FW-1.3.1A.bin`
+- `Release/flash-at2526-1.3.1/AT2526-FW-1.3.1B.bin`
+- `Release/flash-at2526-1.3.1/AT2526-FW-1.3.1C.bin`
+- `Release/flash-at2526-1.3.1/AT2526-FW-1.3.1D.bin`
+- `Release/flash-at2526-1.3.1/AT2526-FW-1.3.1E.bin`
+- `Release/flash-at2526-1.3.1/AT2526-FW-1.3.1F.bin`
+- `Release/flash-at2526-1.3.1/at-2526-boot.bat`
+- `Release/flash-at2526-1.3.1/at-2526-boot.sh`
+- `Release/flash-at2526-1.3.1/at-2526-flash.sh`
+- `Release/flash-at2526-1.3.1/at-2526-live.bat`
+- `Release/flash-at2526-1.3.1/at-2526-live.sh`
+- `Release/flash-at2526-1.3.1/libhidapi-0.dll`
+- `Release/flash-at2526-1.3.1/sonixflasher`
+- `Release/flash-at2526-1.3.1/sonixflasher.exe`
+- `Release/flash-at2526-1.3.2-U.7z`
+- `Release/flash-at2526-1.3.2-U/AT2526-FW-1.3.3.bin`
+- `Release/flash-at2526-1.3.2-U/at-2526-boot-133.bat`
+- `Release/flash-at2526-1.3.2-U/at-2526-live.bat`
+- `Release/flash-at2526-1.3.2-U/at-2526-live.sh`
+- `Release/flash-at2526-1.3.2-U/libhidapi-0.dll`
+- `Release/flash-at2526-1.3.2-U/sonixflasher.exe`
+- `Release/flash-at2526-1.3.2-package.7z`
+- `Release/flash-at2526-1.3.2-package/AT2526-FW-1.3.2.bin`
+- `Release/flash-at2526-1.3.2-package/at-2526-boot.bat`
+- `Release/flash-at2526-1.3.2-package/at-2526-boot.sh`
+- `Release/flash-at2526-1.3.2-package/at-2526-live.bat`
+- `Release/flash-at2526-1.3.2-package/at-2526-live.sh`
+- `Release/flash-at2526-1.3.2-package/libhidapi-0.dll`
+- `Release/flash-at2526-1.3.2-package/sonixflasher`
+- `Release/flash-at2526-1.3.2-package/sonixflasher.exe`
+- `Release/flash-at2526-1.3.2-release.7z`
+- `Release/flash-at2526-1.3.2.7z`
+- `Release/flash-at2526-1.3.2.V/AT2526-FW-1.3.2.A.bin`
+- `Release/flash-at2526-1.3.2.V/AT2526-FW-1.3.2.B.bin`
+- `Release/flash-at2526-1.3.2.V/AT2526-FW-1.3.2.C.bin`
+- `Release/flash-at2526-1.3.2.V/AT2526-FW-1.3.2.D.bin`
+- `Release/flash-at2526-1.3.2.V/AT2526-FW-1.3.2.bin`
+- `Release/flash-at2526-1.3.2.V/at-2526-boot.bat`
+- `Release/flash-at2526-1.3.2.V/at-2526-boot.sh`
+- `Release/flash-at2526-1.3.2.V/at-2526-live.bat`
+- `Release/flash-at2526-1.3.2.V/at-2526-live.sh`
+- `Release/flash-at2526-1.3.2.V/at-2526-version.exe`
+- `Release/flash-at2526-1.3.2.V/libhidapi-0.dll`
+- `Release/flash-at2526-1.3.2.V/sonixflasher`
+- `Release/flash-at2526-1.3.2.V/sonixflasher.exe`
+- `Release/flash-at2526-1.3.2/AT-2526-Calibration-Command.md`
+- `Release/flash-at2526-1.3.2/AT2526-FW-1.3.2.bin`
+- `Release/flash-at2526-1.3.2/at-2526-boot.bat`
+- `Release/flash-at2526-1.3.2/at-2526-boot.sh`
+- `Release/flash-at2526-1.3.2/at-2526-flash.sh`
+- `Release/flash-at2526-1.3.2/at-2526-live.bat`
+- `Release/flash-at2526-1.3.2/at-2526-live.sh`
+- `Release/flash-at2526-1.3.2/libhidapi-0.dll`
+- `Release/flash-at2526-1.3.2/sonixflasher`
+- `Release/flash-at2526-1.3.2/sonixflasher.exe`
+- `Release/flash-at2526-1.3.3-d.7z`
+- `Release/flash-at2526-1.3.3.7z`
+- `Release/flash-at2526-1.3.3.update.7z`
+- `Release/flash-at2526-1.3.3.update/AT2526-FW-1.3.3.bin`
+- `Release/flash-at2526-1.3.3.update/at-2526-boot-upgrade.bat`
+- `Release/flash-at2526-1.3.3.update/at-2526-boot.bat`
+- `Release/flash-at2526-1.3.3.update/at-2526-calcenter.exe`
+- `Release/flash-at2526-1.3.3.update/at-2526-live-upgrade.bat`
+- `Release/flash-at2526-1.3.3.update/at-2526-live.bat`
+- `Release/flash-at2526-1.3.3.update/at-2526-version.exe`
+- `Release/flash-at2526-1.3.3.update/libhidapi-0.dll`
+- `Release/flash-at2526-1.3.3.update/sonixflasher.exe`
+- `Release/flash-at2526-1.3.3/AT2526-FW-1.3.3.bin`
+- `Release/flash-at2526-1.3.3/at-2526-calcenter.exe`
+- `Release/flash-at2526-1.3.3/at-2526-version.exe`
+- `Release/flash-at2526-1.3.3/libhidapi-0.dll`
+- `Release/flash-at2526-1.3.3/sonixflasher.exe`
+- `Release/flash-at2526-1.3.3/upgrade-2526.bat`
+- `Release/flash-at2526-1.3.4/AT2526-FW-1.3.4.bin`
+- `Release/flash-at2526-1.3.4/at-2526-calcenter.exe`
+- `Release/flash-at2526-1.3.4/at-2526-version.exe`
+- `Release/flash-at2526-1.3.4/libhidapi-0.dll`
+- `Release/flash-at2526-1.3.4/sonixflasher.exe`
+- `Release/flash-at2526-1.3.4/upgrade-2526.bat`
+- `SonixFlasherC/`
+- `at-2526-CalCenter/at-2526-calcenter.exe`
+- `at-2526-CalCenter/libhidapi-0.dll`
+- `at-2526-CalRadius/at-2526-calcenter.exe`
+- `at-2526-CalRadius/libhidapi-0.dll`
+- `at-2526-Version/libhidapi-0.dll`
+- `download/QTP Approval Form_V1.1_SC.pdf`
+- `download/SN32F240B_QuickStart_V1.0_SC.pdf`
+- `download/SN32F247B_V2.30_SC.pdf`
+- `download/SN32F247B_V2.3_EN.pdf`
+- `download/SN32F400_Startkit_Package_V2.6R.zip`
+- `firmware/Gamepad_SN32F240B_01-1.0.7z`
+- `firmware/Gamepad_SN32F240B_01-1.2.0.7z`
+- `firmware/Gamepad_SN32F240B_01-1.2.1.7z`
+- `firmware/Gamepad_SN32F240B_01-1.2.2.7z`
+- `firmware/Gamepad_SN32F240B_01-1.3.1.7z`
+- `firmware/Gamepad_SN32F240B_01-1.3.2.7z`
+- `firmware/Gamepad_SN32F240B_01-1.3.4.7z`
+- `firmware/Gamepad_SN32F240B_01/SN32F240B.map`
+- `firmware/Gamepad_SN32F240B_01/SN32F240B_Demo.uvguix.lxnic`
+- `firmware/Gamepad_SN32F240B_01/SN32F240B_Demo.uvoptx`
+- `firmware/Gamepad_SN32F240B_01/obj/AT2526-FW-1.3.4.bin`
+- `firmware/Gamepad_SN32F240B_01/obj/ExtDll.iex`
+- `firmware/Gamepad_SN32F240B_01/obj/SN32F240B.RED`
+- `firmware/Gamepad_SN32F240B_01/obj/SN32F240B.WRT`
+- `firmware/Gamepad_SN32F240B_01/obj/SN32F240B.axf`
+- `firmware/Gamepad_SN32F240B_01/obj/SN32F240B.build_log.htm`
+- `firmware/Gamepad_SN32F240B_01/obj/SN32F240B.hex`
+- `firmware/Gamepad_SN32F240B_01/obj/SN32F240B.hexa`
+- `firmware/Gamepad_SN32F240B_01/obj/SN32F240B.htm`
+- `firmware/Gamepad_SN32F240B_01/obj/SN32F240B.lnp`
+- `firmware/Gamepad_SN32F240B_01/obj/SN32F240B.sct`
+- `firmware/Gamepad_SN32F240B_01/obj/SN32F240B_Demo_SN32F240B.dep`
+- `firmware/Gamepad_SN32F240B_01/obj/adc.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/adc.d`
+- `firmware/Gamepad_SN32F240B_01/obj/adc.o`
+- `firmware/Gamepad_SN32F240B_01/obj/at-2526-boot-upgrade.bat`
+- `firmware/Gamepad_SN32F240B_01/obj/at-2526-boot.bat`
+- `firmware/Gamepad_SN32F240B_01/obj/at-2526-calcenter.exe`
+- `firmware/Gamepad_SN32F240B_01/obj/at-2526-live-upgrade.bat`
+- `firmware/Gamepad_SN32F240B_01/obj/at-2526-live.bat`
+- `firmware/Gamepad_SN32F240B_01/obj/at-2526-version.exe`
+- `firmware/Gamepad_SN32F240B_01/obj/atan1024.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/atan1024.d`
+- `firmware/Gamepad_SN32F240B_01/obj/atan1024.o`
+- `firmware/Gamepad_SN32F240B_01/obj/calculate.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/calculate.d`
+- `firmware/Gamepad_SN32F240B_01/obj/calculate.o`
+- `firmware/Gamepad_SN32F240B_01/obj/calibration.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/calibration.d`
+- `firmware/Gamepad_SN32F240B_01/obj/calibration.o`
+- `firmware/Gamepad_SN32F240B_01/obj/ct16b1.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/ct16b1.d`
+- `firmware/Gamepad_SN32F240B_01/obj/ct16b1.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_adc.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_adc.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_adc.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_button.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_button.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_button.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_cmd.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_cmd.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_cmd.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_event.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_event.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_event.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_hal.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_hal.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_hal.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_hid_mute.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_hid_mute.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_hid_mute.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_io.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_io.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_io.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_pad_record.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_pad_record.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_pad_record.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_record.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_record.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_record.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_scan.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_scan.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_scan.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_trace.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_trace.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_trace.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_usb_send.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_usb_send.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_usb_send.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_vendor.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_vendor.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_vendor.o`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_vibrate.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_vibrate.d`
+- `firmware/Gamepad_SN32F240B_01/obj/develop_vibrate.o`
+- `firmware/Gamepad_SN32F240B_01/obj/flash.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/flash.d`
+- `firmware/Gamepad_SN32F240B_01/obj/flash.o`
+- `firmware/Gamepad_SN32F240B_01/obj/gpio.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/gpio.d`
+- `firmware/Gamepad_SN32F240B_01/obj/gpio.o`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_adc.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_adc.d`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_adc.o`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_button.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_button.d`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_button.o`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_pinin.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_pinin.d`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_pinin.o`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_pinout.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_pinout.d`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_pinout.o`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_pwm.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_pwm.d`
+- `firmware/Gamepad_SN32F240B_01/obj/hal_pwm.o`
+- `firmware/Gamepad_SN32F240B_01/obj/helper.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/helper.d`
+- `firmware/Gamepad_SN32F240B_01/obj/helper.o`
+- `firmware/Gamepad_SN32F240B_01/obj/hid_report.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/hid_report.d`
+- `firmware/Gamepad_SN32F240B_01/obj/hid_report.o`
+- `firmware/Gamepad_SN32F240B_01/obj/hidram.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/hidram.d`
+- `firmware/Gamepad_SN32F240B_01/obj/hidram.o`
+- `firmware/Gamepad_SN32F240B_01/obj/hiduser.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/hiduser.d`
+- `firmware/Gamepad_SN32F240B_01/obj/hiduser.o`
+- `firmware/Gamepad_SN32F240B_01/obj/host_command.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/host_command.d`
+- `firmware/Gamepad_SN32F240B_01/obj/host_command.o`
+- `firmware/Gamepad_SN32F240B_01/obj/libhidapi-0.dll`
+- `firmware/Gamepad_SN32F240B_01/obj/main.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/main.d`
+- `firmware/Gamepad_SN32F240B_01/obj/main.o`
+- `firmware/Gamepad_SN32F240B_01/obj/pmu_drive.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/pmu_drive.d`
+- `firmware/Gamepad_SN32F240B_01/obj/pmu_drive.o`
+- `firmware/Gamepad_SN32F240B_01/obj/sonixflasher.exe`
+- `firmware/Gamepad_SN32F240B_01/obj/startup_sn32f240b.d`
+- `firmware/Gamepad_SN32F240B_01/obj/startup_sn32f240b.o`
+- `firmware/Gamepad_SN32F240B_01/obj/system_sn32f240b.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/system_sn32f240b.d`
+- `firmware/Gamepad_SN32F240B_01/obj/system_sn32f240b.o`
+- `firmware/Gamepad_SN32F240B_01/obj/systick.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/systick.d`
+- `firmware/Gamepad_SN32F240B_01/obj/systick.o`
+- `firmware/Gamepad_SN32F240B_01/obj/uart0.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/uart0.d`
+- `firmware/Gamepad_SN32F240B_01/obj/uart0.o`
+- `firmware/Gamepad_SN32F240B_01/obj/uart1.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/uart1.d`
+- `firmware/Gamepad_SN32F240B_01/obj/uart1.o`
+- `firmware/Gamepad_SN32F240B_01/obj/uart2.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/uart2.d`
+- `firmware/Gamepad_SN32F240B_01/obj/uart2.o`
+- `firmware/Gamepad_SN32F240B_01/obj/uartp.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/uartp.d`
+- `firmware/Gamepad_SN32F240B_01/obj/uartp.o`
+- `firmware/Gamepad_SN32F240B_01/obj/usbdesc.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/usbdesc.d`
+- `firmware/Gamepad_SN32F240B_01/obj/usbdesc.o`
+- `firmware/Gamepad_SN32F240B_01/obj/usbepfunc.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/usbepfunc.d`
+- `firmware/Gamepad_SN32F240B_01/obj/usbepfunc.o`
+- `firmware/Gamepad_SN32F240B_01/obj/usbhw.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/usbhw.d`
+- `firmware/Gamepad_SN32F240B_01/obj/usbhw.o`
+- `firmware/Gamepad_SN32F240B_01/obj/usbram.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/usbram.d`
+- `firmware/Gamepad_SN32F240B_01/obj/usbram.o`
+- `firmware/Gamepad_SN32F240B_01/obj/usbuser.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/usbuser.d`
+- `firmware/Gamepad_SN32F240B_01/obj/usbuser.o`
+- `firmware/Gamepad_SN32F240B_01/obj/utility.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/utility.d`
+- `firmware/Gamepad_SN32F240B_01/obj/utility.o`
+- `firmware/Gamepad_SN32F240B_01/obj/version.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/version.d`
+- `firmware/Gamepad_SN32F240B_01/obj/version.o`
+- `firmware/Gamepad_SN32F240B_01/obj/wdt.crf`
+- `firmware/Gamepad_SN32F240B_01/obj/wdt.d`
+- `firmware/Gamepad_SN32F240B_01/obj/wdt.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4.7z`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/Interface/FLASH/Flash.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/SN32F240B_Demo.uvguix.lxnic`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/System/SYS_con_drive.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/System/SYS_con_drive.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/ClockSwitch/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/EventRecorderStub.scvd`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/Interface/CT/CT16.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/Interface/CT/CT16B0.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/Interface/CT/CT16B0.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/Interface/SysTick/SysTick.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/Interface/SysTick/SysTick.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/SN32F240B.map`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/SN32F240B_Demo.uvguix.lxnic`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/log.txt`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/ExtDll.iex`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/SN32F240B.BIN`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/SN32F240B.axf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/SN32F240B.build_log.htm`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/SN32F240B.hex`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/SN32F240B.hexa`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/SN32F240B.htm`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/SN32F240B.lnp`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/SN32F240B_Demo_SN32F240B.dep`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/ct16b0.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/ct16b0.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/ct16b0.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/main.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/main.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/main.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/startup_sn32f240b.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/startup_sn32f240b.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/system_sn32f240b.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/system_sn32f240b.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/system_sn32f240b.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/systick.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/systick.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/obj/systick.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/LEDtoggle/startup_sn32f240b.lst`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/Interface/GPIO/GPIO.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/Interface/GPIO/GPIO.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/PMU/PMU_drive.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/PMU/PMU_drive.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/DeepSleep/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/Interface/GPIO/GPIO.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/Interface/GPIO/GPIO.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/PMU/PMU_drive.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/PMU/PMU_drive.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/PMU/Sleep/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/Interface/ADC/ADC.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/Interface/ADC/ADC.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/Interface/FLASH/Flash.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/ADC/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/Flash/Interface/Flash/Flash.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/Flash/Interface/Flash/Flash.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/Flash/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/Flash/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/Flash/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/Flash/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/Flash/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/Flash/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/Flash/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/EventRecorderStub.scvd`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/Interface/GPIO/GPIO.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/Interface/GPIO/GPIO.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/SN32F240B.map`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/SN32F240B_Demo.uvguix.lxnic`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/log.txt`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/ExtDll.iex`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/SN32F240B.BIN`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/SN32F240B.axf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/SN32F240B.build_log.htm`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/SN32F240B.hex`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/SN32F240B.hexa`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/SN32F240B.htm`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/SN32F240B.lnp`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/SN32F240B_Demo_SN32F240B.dep`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/gpio.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/gpio.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/gpio.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/main.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/main.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/main.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/startup_sn32f240b.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/startup_sn32f240b.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/system_sn32f240b.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/system_sn32f240b.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/system_sn32f240b.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/utility.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/utility.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/obj/utility.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/GPIO/startup_sn32f240b.lst`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/EventRecorderStub.scvd`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/Interface/I2C/I2C.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/Interface/I2C/I2C.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/Interface/SysTick/SysTick.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/Interface/SysTick/SysTick.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/SN32F240B.map`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/SN32F240B_Demo.uvguix.lxnic`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/log.txt`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/ExtDll.iex`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/SN32F240B.BIN`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/SN32F240B.axf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/SN32F240B.build_log.htm`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/SN32F240B.hex`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/SN32F240B.hexa`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/SN32F240B.htm`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/SN32F240B.lnp`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/SN32F240B_Demo_SN32F240B.dep`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/i2c.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/i2c.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/i2c.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/main.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/main.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/main.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/startup_sn32f240b.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/startup_sn32f240b.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/system_sn32f240b.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/system_sn32f240b.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/system_sn32f240b.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/systick.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/systick.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/systick.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/utility.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/utility.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/obj/utility.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/I2C_EEPROM/startup_sn32f240b.lst`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/Interface/SPI/SPI.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/Interface/SPI/SPI0.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/RTE/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Interrupt/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/Interface/SPI/SPI.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/Interface/SPI/SPI0.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/RTE/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SPI/SPI0_Nbytes_Polling/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SysTick/Interface/SysTick/SysTick.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SysTick/Interface/SysTick/SysTick.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SysTick/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SysTick/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SysTick/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SysTick/SN32F240B_Demo.uvguix.lxnic`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SysTick/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SysTick/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SysTick/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/SysTick/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/Interface/CT/CT16.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/Interface/CT/CT16B0.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/Interface/CT/CT16B0.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/Interface/CT/CT16B1.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/Interface/CT/CT16B1.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/Interface/CT/CT16B2.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/Interface/CT/CT16B2.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/SN32F240B_Demo.uvguix.lxnic`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/TimerCapturePWM/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/Interface/UART/UART.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/Interface/UART/UART0.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/Interface/UART/UART1.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/Interface/UART/UART2.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/SN32F240B.map`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/SN32F240B_Demo.uvguix.lxnic`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/log.txt`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/SN32F240B.BIN`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/SN32F240B.axf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/SN32F240B.build_log.htm`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/SN32F240B.hex`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/SN32F240B.hexa`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/SN32F240B.htm`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/SN32F240B.lnp`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/SN32F240B_Demo_SN32F240B.dep`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/main.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/main.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/main.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/startup_sn32f240b.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/startup_sn32f240b.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/system_sn32f240b.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/system_sn32f240b.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/system_sn32f240b.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/uart0.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/uart0.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/uart0.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/uart1.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/uart1.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/uart1.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/uart2.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/uart2.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/uart2.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/utility.crf`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/utility.d`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/obj/utility.o`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/UART/startup_sn32f240b.lst`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/Interface/WDT/WDT.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/Interface/WDT/WDT.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/Peripheral/WDT/obj/SN32F240B.sct`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/RTE/Device/SN32F248BF/startup_SN32F240B.s`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/RTE/Device/SN32F248BF/system_SN32F240B.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/RTE/_SN32F240B/RTE_Components.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/SN32F240B_Demo.uvguix.lxnic`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/SN32F240B_Demo.uvoptx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/SN32F240B_Demo.uvprojx`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usb.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usbdesc.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usbdesc.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usbepfunc.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usbepfunc.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usbhw.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usbhw.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usbram.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usbram.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usbuser.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Usb/usbuser.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/UsbHid/hid.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/UsbHid/hidram.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/UsbHid/hidram.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/UsbHid/hiduser.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/UsbHid/hiduser.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Utility/Utility.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/Utility/Utility.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/compiler.h`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/main.c`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/obj/SN32F240B.hex`
+- `firmware/SN32F240B_CMSIS Firmware Library_V1.4/SN32F240B_USB_Library_V1.04/type.h`
+- `tools/Gamepad Tester - Check Controllers and Joysticks Online.url`
+- `tools/SN32F240B_Blank.zp`
+- `tools/SN32F240B_Blank/SN32F240B_Blank.exe`
+- `tools/SONiX_USB_MCU_ISP_Tool_V2.3.3.6.7z`
+- `tools/SONiX_USB_MCU_ISP_Tool_V2.3.3.6.exe`
+- `tools/UsbTreeView_x64/x64/UsbTreeView.exe`
+- `tools/UsbTreeView_x64/x64/UsbTreeView.ini`
+- `tools/XInputTest.7z`
+- `tools/XInputTest.exe`
+- `tools/test-tool.md`
