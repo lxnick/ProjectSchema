@@ -6,7 +6,21 @@
 - 前置狀態：`gamepad-32f247` 已完成第一輪 P1/P2 清理並 commit：`e3c96ca chore: organize project artifacts and docs`
 - 本計畫性質：模範化、高層次、分階段整改計畫。尚未執行目標專案搬移。
 
-## 1. 計畫目標
+## 1. 重構願景
+
+本次模範化重構的願景，是將 `gamepad-32f247` 從「能被整理、能被追蹤的歷史專案」提升為「可被交接、可被審查、可被複製為其他嵌入式專案樣板的產品專案」。
+
+理想狀態不是把所有資料藏起來，也不是把目錄搬得漂亮而已，而是讓專案能清楚回答五個問題：
+
+1. **這個專案是什麼？** 新成員從 root `README.md` 與 `docs/index.md` 能理解產品、晶片、韌體、工具、文件、release 的關係。
+2. **可維護 source 在哪裡？** firmware source、tool source、script 都有明確入口與責任邊界。
+3. **交付物在哪裡？** release package、vendor downloads、工具 binary、firmware archive 都不混入 source tree，且能由 artifact index 追溯。
+4. **如何重建與交付？** build、release、subtree publish、tool rebuild 都有文件，而不是只存在個人記憶。
+5. **哪些內容是歷史資料？** legacy notes、customer documents、舊版 package、外部工具都能被保存，但不干擾日常維護路徑。
+
+最終希望 `gamepad-32f247` 成為一個「靜態也清楚」的專案：即使半年或一年沒有人修改，下一位工程師仍能從 README 進入，沿著 docs、firmware、tools-src、artifacts-index 找到正確答案。
+
+## 2. 計畫目標
 
 `gamepad-32f247` 目前已具備基本 Git 邊界與 artifact index，但 root 仍同時承載 source、release、vendor downloads、外部工具、客戶文件、工程筆記與本機 artifact。由於此專案近期沒有頻繁更新需求，適合進一步做高層次組織重構，將其整理成可作為其他嵌入式產品專案參考的模範結構。
 
@@ -20,9 +34,94 @@
 6. 讓 README、docs index、artifact indexes、release history 能互相對應。
 7. 每一階段都能單獨 commit、檢查、回復。
 
-## 2. 重構原則
+## 3. 指導性原則
 
-### 2.1 Root 最小化
+以下原則用來判斷每一次搬移、改名、刪除、保留是否合理。若某個整改動作和這些原則衝突，應先停下來重新確認。
+
+### 3.1 可建置性高於目錄美觀
+
+嵌入式專案常受 Keil project、relative include path、vendor SDK、pack file、internal script 影響。任何會影響 build、release、subtree publish 的搬移，都必須先能驗證再執行。
+
+特別是 `firmware/Gamepad_SN32F240B_01/`：
+
+- 不因命名不理想就立即改名。
+- 不因目標架構漂亮就直接搬移。
+- 如需搬移，必須由 Project Owner 端完成 Keil/build/subtree 驗證後再執行。
+- 在未驗證前，只補 README、architecture note、build note，不改 source root。
+
+### 3.2 Source 是專案核心，artifact 是可追溯資產
+
+Source 應留在清楚、可 review、可 build 的路徑；artifact 應可取得、可驗證、可追溯，但不應干擾 source tree。
+
+判斷準則：
+
+- 可修改、可維護、可 review 的內容進 Git。
+- 可重建或外部提供的 binary/package 進 artifact 管理。
+- artifact 不靠「放在 root 看得到」來保存，而靠 index、checksum、保存位置與責任歸屬保存。
+
+### 3.3 Root 是入口，不是倉庫
+
+Root 目錄應讓人快速理解專案，而不是展示所有歷史資料。當一個目錄只對少數流程有用，或只是保存 artifact，它就不應長期並列於 root。
+
+Root 可保留：
+
+- 專案入口：`README.md`
+- 核心 source：`firmware/`
+- 正式文件入口：`docs/`
+- 工具 source：`tools-src/`
+- 可重複腳本：`scripts/`
+- artifact 索引：`artifacts-index/`
+
+Root 不應長期保留：
+
+- tool binary 工作目錄
+- vendor download cache
+- release package cache
+- 草稿筆記
+- 含空白或 legacy 命名的客戶文件資料夾
+
+### 3.4 文件要有層級，不只是一堆 Markdown
+
+文件重構的目標不是把 `.md` 集中，而是建立知識層級：
+
+- `README.md`：給第一次進專案的人。
+- `docs/index.md`：給需要找文件的人。
+- `docs/project/`：產品與專案背景。
+- `docs/customer/`：客戶提供或客戶相關文件。
+- `docs/manuals/`：本專案產出的正式手冊。
+- `docs/outgoing-reports/`：正式發出報告。
+- `docs/engineering-notes/`：工程研究、實驗、debug、descriptor notes。
+- `artifacts-index/`：不是文件內容，而是 artifact inventory。
+
+### 3.5 命名要穩定、可預測、可 script
+
+新路徑採用 lower-kebab-case。歷史路徑若短期不能搬，應在 README 或 index 標註為 legacy。
+
+命名優先順序：
+
+1. 清楚表達用途。
+2. 避免空白。
+3. 避免大小寫混用。
+4. 避免 vendor/project/tool 類型混在同一層。
+5. 不為了美觀破壞既有 build 或外部流程。
+
+### 3.6 每一步都要可回復
+
+模範化重構不是一次性大爆破。每一階段都應：
+
+- 有明確目的。
+- 有獨立 commit。
+- 有驗收指令。
+- 有 rollback 邊界。
+- 有 Project Owner 決策紀錄。
+
+### 3.7 不把 ProjectSchema 變成 artifact storage
+
+`ProjectSchema` 只保存規則、診斷、計畫、決策與紀錄，不保存 `gamepad-32f247` 的工具、文件、release package、vendor downloads 或任何 artifact 本體。
+
+## 4. 重構原則
+
+### 4.1 Root 最小化
 
 最終 root 應只保留：
 
@@ -44,7 +143,7 @@
 - 草稿型 project notes
 - 自製工具 binary 工作目錄
 
-### 2.2 Source 與 Artifact 分離
+### 4.2 Source 與 Artifact 分離
 
 Git repository 保存：
 
@@ -64,7 +163,7 @@ Git repository 不保存：
 - generated build output
 - local working binary
 
-### 2.3 歷史可追溯優先於立即美化
+### 4.3 歷史可追溯優先於立即美化
 
 搬移 artifact 前必須先更新 `artifacts-index/`，確保：
 
@@ -74,7 +173,7 @@ Git repository 不保存：
 - 新舊位置可追溯
 - Project Owner 知道哪些是工作區 artifact，不是 Git tracked source
 
-### 2.4 Firmware source 先不大搬
+### 4.4 Firmware source 先不大搬
 
 `firmware/Gamepad_SN32F240B_01/` 可能牽涉：
 
@@ -86,7 +185,7 @@ Git repository 不保存：
 
 因此 firmware source 本體先保留原路徑。先補 README、build notes、toolchain notes；等驗證完整後，再評估是否改名或搬移。
 
-### 2.5 每階段獨立驗收
+### 4.5 每階段獨立驗收
 
 每一階段都必須至少執行：
 
@@ -96,9 +195,9 @@ Git repository 不保存：
 - artifact index path / checksum spot check
 - README / docs index 導航檢查
 
-## 3. 目標結構
+## 5. 目標結構
 
-### 3.1 模範目標結構
+### 5.1 模範目標結構
 
 ```text
 gamepad-32f247/
@@ -149,7 +248,7 @@ gamepad-32f247/
     `-- tools/                 # ignored
 ```
 
-### 3.2 過渡期允許保留的 legacy root
+### 5.2 過渡期允許保留的 legacy root
 
 若要降低風險，可以在 Phase 1 到 Phase 3 暫時保留：
 
@@ -166,7 +265,7 @@ gamepad-32f247/
 
 但 README 必須明確標註這些是「legacy artifact placement」，不是模範最終位置。
 
-## 4. 分階段整改計畫
+## 6. 分階段整改計畫
 
 ### Phase 0：重構前基準凍結
 
@@ -427,7 +526,7 @@ firmware/
 refactor: rename firmware source root
 ```
 
-## 5. 決策清單
+## 7. 決策清單
 
 執行前需 Project Owner 確認：
 
@@ -442,7 +541,7 @@ refactor: rename firmware source root
 9. `firmware/Gamepad_SN32F240B_01/` 是否暫時保留原路徑？
 10. 是否需要維持任何 legacy path 給外部腳本或人工流程？
 
-## 6. 建議執行順序
+## 8. 建議執行順序
 
 建議先執行到 Phase 5，Phase 6 暫列可選。
 
@@ -462,7 +561,7 @@ refactor: rename firmware source root
 - Phase 4 可在 Phase 2 後執行，但若工具 source 路徑會被 docs 引用，應先完成 docs 入口。
 - Phase 6 風險最高，應最後做，而且必須能實測 build / subtree。
 
-## 7. 每階段標準驗收指令
+## 9. 每階段標準驗收指令
 
 每階段完成後至少檢查：
 
@@ -494,7 +593,7 @@ artifact 檢查：
 release package credential 不得明文進 repo。
 ```
 
-## 8. 完成標準
+## 10. 完成標準
 
 當下列條件都成立，可視為高層次組織重構完成：
 
@@ -509,7 +608,7 @@ release package credential 不得明文進 repo。
 9. `git diff --check` 通過。
 10. Project Owner 確認 legacy path 不再被外部流程依賴。
 
-## 9. 建議第一步
+## 11. 建議第一步
 
 建議從 Phase 1 開始：
 
