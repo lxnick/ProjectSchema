@@ -187,3 +187,25 @@
   - `git diff --cached --check` 通過。
   - `git ls-files -ci --exclude-standard` 無輸出。
   - root 層 tracked Markdown 收斂為 `README.md`。
+
+## 模範化重構 Phase 3：Firmware 文件化
+
+- 時間：2026-07-12
+- 工作分支：`restructure/model-layout`
+- Commit：`a785663 docs: document firmware source layout`
+- 本階段只文件化 firmware source layout、build identity、release packaging 與 subtree publish 注意事項，未搬移 `firmware/Gamepad_SN32F240B_01/`。
+- 已新增 `docs/engineering-notes/firmware/source-layout.md`，記錄：
+  - Keil/uVision project：`SN32F240B_Demo.uvprojx`
+  - Target：`SN32F240B`
+  - Device：`SN32F247BF`
+  - Output：`SN32F240B`
+  - Firmware version source：`Version/Version.c`
+  - Release helper：`pack-release.bat`
+  - 主要 source area、flash layout、build output 與 source-root rename 前驗證清單。
+- 已更新 `firmware/README.md`、`firmware/Gamepad_SN32F240B_01/README.md`、`docs/index.md`、`docs/engineering-notes/README.md`、`artifacts-index/documents.md`。
+- 文件明確標示 release credential 不應寫入 repository；本輪新文件未記錄 release package 密碼。
+- 驗收結果：
+  - Markdown 相對連結檢查通過。
+  - `git diff --cached --check` 通過。
+  - `git ls-files -ci --exclude-standard` 無輸出。
+  - 新文件控制字元與敏感字串掃描通過。
