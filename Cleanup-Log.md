@@ -231,3 +231,30 @@
   - `git diff --cached --check` 通過。
   - `git ls-files -ci --exclude-standard` 無輸出。
   - 所有 tool source 搬移均以 100% rename 呈現。
+
+## 模範化重構 Phase 5：local-artifacts 集中化
+
+- 時間：2026-07-12
+- 工作分支：`restructure/model-layout`
+- Commit：`2a629b8 chore: centralize local artifacts`
+- 已建立 `local-artifacts/README.md` 作為本機 artifact cache 入口；artifact payload 仍由 `.gitignore` 排除。
+- 已集中搬移 ignored artifact：
+  - Release packages：`local-artifacts/releases/`
+  - Firmware archives / vendor firmware SDK archive：`local-artifacts/firmware-archives/`
+  - Vendor downloads：`local-artifacts/vendor-downloads/`
+  - External tools：`local-artifacts/tools/external/`
+  - Linux tool packages：`local-artifacts/tools/linux-packages/`
+  - Vendor tool packages：`local-artifacts/tools/vendor/`
+  - Self-made tool binaries/runtime：`local-artifacts/tools/self-made-binaries/`
+- 舊 artifact 位置已收斂：
+  - `Release/` 只剩 tracked `release-history.md`
+  - `firmware/` 只剩 tracked source tree 與 `README.md`
+  - root 不再顯示舊工具 binary/artifact 目錄
+- 已更新 `.gitignore`、`README.md`、`artifacts-index/releases.md`、`artifacts-index/firmware.md`、`artifacts-index/vendor.md`、`artifacts-index/tools.md` 與 `docs/engineering-notes/sn32f240b-quick-start.md`。
+- 驗收結果：
+  - 所有 artifact index path 均存在。
+  - 所有 artifact index SHA-256 均與搬移後檔案相符。
+  - Markdown 相對連結檢查通過。
+  - `git diff --cached --check` 通過。
+  - `git ls-files -ci --exclude-standard` 無輸出。
+  - Git 只追蹤 `local-artifacts/README.md`，artifact payload 維持 ignored。
