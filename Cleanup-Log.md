@@ -152,3 +152,18 @@
   - `git ls-files -ci --exclude-standard` 無輸出，表示沒有 tracked-but-ignored 檔案。
   - 常見敏感字串掃描未再命中 release package 明文密碼。
 - 已更新 `ProjectSchema-v0.0.md`，新增 release credential 不應明文寫入 repository 的規則。
+
+## 模範化重構 Phase 1：文件入口建立
+
+- 時間：2026-07-12
+- 工作分支：`restructure/model-layout`
+- Commit：`2c490f1 docs: add project documentation entrypoints`
+- 依 `Gamepad-32f247-Restructure-Workplan.md` 完成 Phase 0/Phase 1 起步工作。
+- 已新增 `docs/index.md`、`docs/project/overview.md`、`firmware/README.md`、`tools-src/README.md`、`scripts/README.md`。
+- 已更新 `README.md` 與 `artifacts-index/documents.md`，讓專案入口指向新的文件地圖與索引。
+- 韌體 source 仍保留在 `firmware/Gamepad_SN32F240B_01/`，尚未搬移；後續需經 Project Owner 驗證 build/release/subtree flow 後才可執行。
+- 驗收結果：
+  - `git diff --cached --check` 通過。
+  - Markdown 相對連結檢查通過。
+  - `git ls-files -ci --exclude-standard` 無輸出，表示沒有 tracked-but-ignored 檔案。
+  - commit 後工作樹只剩預期中的 ignored artifact/tool/archive 內容。
