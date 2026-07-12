@@ -308,6 +308,14 @@ P4 整改規則：
 2. `artifacts-index/`：保存工具 binary 或 release package 的版本、用途、checksum、保存位置。
 3. 外部 artifact storage 或專案指定工具區：保存 `.exe`、`.dll`、`.zip`、`.7z` 等工具交付物。
 
+`tools-src/` 應再依 ownership 分層，避免自製工具 source 與外部/upstream source 混放：
+
+1. `tools-src/self-made/`：專案自製、由本專案或內部團隊維護的工具 source、Makefile、script 與 README。
+2. `tools-src/external/`：外部提供、upstream fork、vendor-adjacent 或第三方工具 source snapshot；應保留 license、origin、local modification note。
+3. `tools-src/README.md` 應列出 ownership 分層與 artifact 邊界。
+4. 分層後應同步更新 `artifacts-index/tools.md` 與文件索引，避免 artifact path、source path 與 build note 互相混淆。
+5. 即使 external source 保留在 Git，外部工具 binary、DLL、package、下載包仍不得放入 `tools-src/`，應由 artifact storage 或 ignored artifact 區管理。
+
 ## 9. Artifact 管理規則
 
 任何不適合放入 Git、但仍有保存價值的檔案，應納入 artifact 管理。

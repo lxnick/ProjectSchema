@@ -209,3 +209,25 @@
   - `git diff --cached --check` 通過。
   - `git ls-files -ci --exclude-standard` 無輸出。
   - 新文件控制字元與敏感字串掃描通過。
+
+## 模範化重構 Phase 4：tools-src ownership 分流
+
+- 時間：2026-07-12
+- 工作分支：`restructure/model-layout`
+- Commit：`db14d2f refactor: organize tool sources by ownership`
+- 已將 tracked tool source 依 ownership 分流：
+  - 自製工具 source：`tools-src/self-made/`
+  - 外部/upstream source：`tools-src/external/`
+- 已搬移：
+  - `tools-src/at-2526-CalCenter/` -> `tools-src/self-made/at-2526-cal-center/`
+  - `tools-src/at-2526-CalRadius/` -> `tools-src/self-made/at-2526-cal-radius/`
+  - `tools-src/at-2526-Version/` -> `tools-src/self-made/at-2526-version/`
+  - `tools-src/SonixFlasherC/` -> `tools-src/external/sonix-flasher-c/`
+- 已新增 `tools-src/self-made/README.md` 與 `tools-src/external/README.md`，並更新 `tools-src/README.md`、`artifacts-index/tools.md`、`artifacts-index/documents.md`。
+- Binary、DLL、工具 package、runtime payload 仍保留為 ignored artifact，不放入 `tools-src/`。
+- 已更新 `ProjectSchema-v0.0.md`，新增 `tools-src/self-made/` 與 `tools-src/external/` ownership 分層規則。
+- 驗收結果：
+  - Markdown 相對連結檢查通過。
+  - `git diff --cached --check` 通過。
+  - `git ls-files -ci --exclude-standard` 無輸出。
+  - 所有 tool source 搬移均以 100% rename 呈現。
