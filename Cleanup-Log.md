@@ -167,3 +167,23 @@
   - Markdown 相對連結檢查通過。
   - `git ls-files -ci --exclude-standard` 無輸出，表示沒有 tracked-but-ignored 檔案。
   - commit 後工作樹只剩預期中的 ignored artifact/tool/archive 內容。
+
+## 模範化重構 Phase 2：文件集中到 docs
+
+- 時間：2026-07-12
+- 工作分支：`restructure/model-layout`
+- Commit：`56c3471 docs: consolidate documentation under docs`
+- 已將 tracked 文件集中到 canonical `docs/` tree：
+  - 客戶 F7H 文件：`docs/customer/f7h/`
+  - 專案 manuals：`docs/manuals/`
+  - 正式發出報告：`docs/outgoing-reports/`
+  - 工程筆記與圖片資產：`docs/engineering-notes/`、`docs/engineering-notes/assets/`
+  - root legacy project notes：`docs/project/legacy-notes/`
+- `document/`、`F7H Manual/`、`notebook/` 僅保留 README redirect，不再作為內容承載路徑。
+- 已更新 `README.md`、`docs/index.md`、`docs/project/overview.md` 與 `artifacts-index/documents.md`。
+- 已修正搬移後的相對連結，例如 engineering note assets 與 vendor quick-start PDF link。
+- 驗收結果：
+  - Markdown 相對連結檢查通過。
+  - `git diff --cached --check` 通過。
+  - `git ls-files -ci --exclude-standard` 無輸出。
+  - root 層 tracked Markdown 收斂為 `README.md`。
