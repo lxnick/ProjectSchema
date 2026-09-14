@@ -1,35 +1,85 @@
 # ProjectSchema
 
-## ProjectSchema Rule File
+ProjectSchema 是專案治理規範中心，用來保存跨專案共用的目錄規劃、整改流程、採用登記、回饋與案例紀錄。
 
-目前專案整改規則檔固定放置於本目錄：
+它不是任何單一專案的備份區，也不替各專案保存 artifact。
+
+## 固定入口
+
+目前通用規則檔固定放置於本目錄：
 
 ```text
 ProjectSchema-v0.0.md
 ```
 
-所有其他專案進行 audit、整理與整改時，應以此檔案作為通用規則來源，避免誤用 `C:\Project` 根目錄或其他專案中的暫存版本。
+所有其他專案進行 intake、audit、整理與整改時，應以此檔案作為通用規則來源，避免誤用 `C:\Project` 根目錄或其他專案中的暫存版本。
 
-注意：`ProjectSchema` 只保存規則、audit 報告、整改計畫、決策清單與執行紀錄；不得存放被整改專案的工具程式、壓縮備份、release、artifact、客戶文件或其他專案檔案本體。
+## 收納邊界
 
-ProjectSchema 定義專案的組織方式、文件結構與基本規範。
+ProjectSchema 只保存：
 
-目的為建立一致的 Project Standard，使 Project Owner 與 AI（Codex、Claude、ChatGPT...）能快速理解專案、取得所需資訊，並協助專案長期維護。
+- 治理規範與流程文件。
+- ProjectSchema 版本採用登記。
+- 跨專案回饋與修訂建議。
+- 整改案例、決策紀錄與稽核紀錄。
+- 可重複使用的檢查清單與範本。
+
+ProjectSchema 不保存：
+
+- 各專案的工具程式、測試程式、driver、installer、DLL、執行檔。
+- 各專案的 release package、firmware binary、壓縮備份、build output。
+- 各專案的客戶文件、vendor SDK、外部原始資料。
+- 各專案的 log、runtime cache、個人 IDE 狀態或暫存檔。
+- 為了整理方便而搬出的專案檔案本體。
+
+上述內容應留在原專案、原專案指定 artifact storage，或 Project Owner 指定的位置。ProjectSchema 只記錄治理判斷、路徑、版本、checksum、用途與決策。
+
+## 目錄配置
+
+```text
+ProjectSchema/
+|-- README.md
+|-- ProjectSchema-v0.0.md
+|-- PROJECT-LIST.md
+|-- case-studies/
+|   `-- <project-id>/
+|-- project-feedback/
+|   `-- <project-id>/
+`-- templates/
+```
+
+| 路徑 | 用途 |
+|---|---|
+| `ProjectSchema-v0.0.md` | 目前治理規範與整改規則。 |
+| `PROJECT-LIST.md` | 採用 ProjectSchema 的專案登記與驗證狀態。 |
+| `project-feedback/` | 從各專案整改、導入或事故中回收的規範修訂建議。 |
+| `case-studies/` | 只保存治理案例、audit、整改計畫與決策紀錄；不得放入專案 artifact。 |
+| `templates/` | 可複用的 intake、feedback、case study 範本。 |
+
+## 修訂循環
+
+1. 專案導入 ProjectSchema。
+2. 專案執行 intake、audit 或整改。
+3. 將可泛化的問題寫入 `project-feedback/`。
+4. 檢討後更新 ProjectSchema 規範或產生新版草案。
+5. 使用 `PROJECT-LIST.md` 回查受影響專案。
+6. 重新驗證相容性並更新採用狀態。
 
 ## Design Philosophy
-- ProjectSchema 是所有專案共同遵循的標準。
+
+- ProjectSchema 是所有專案共同遵循的治理標準。
 - 每個專案應盡可能遵循 ProjectSchema。
-- 若專案因特殊需求無法遵循，應提出 Issue，而不是自行建立新的規則。
+- 若專案因特殊需求無法遵循，應提出回饋，而不是自行建立互不相容的新規則。
 - ProjectSchema 經檢討後修正，並發行新版本，再由後續專案持續驗證。
 
 ## Version
 
 ProjectSchema 採用版本管理。
 
-每個專案應於 `README.md` 中明確標示：
+每個專案應於自己的 `README.md` 中明確標示：
 
 ```text
-Project Schema : v0.1.0
+Project Schema : v0.0
 ```
 
 ProjectSchema 的規範定義於：
@@ -42,25 +92,19 @@ ProjectSchema-vX.Y.md
 
 ## Project Audit
 
-Codex 依據 ProjectSchema 對專案進行 Audit。
+Codex 依據 ProjectSchema 對專案進行 audit。
 
 Audit 包含：
 
-- 不符合 ProjectSchema 的項目
-- 建議調整的專案內容
-- 建議修正的 ProjectSchema
+- 不符合 ProjectSchema 的項目。
+- 建議調整的專案內容。
+- 建議修正的 ProjectSchema。
 
-Audit 不直接修改專案。
-
-Project Owner 負責決定：
-
-- 修改 Project。
-- 修改 ProjectSchema。
-- 或維持現有版本。
+Audit 不直接修改專案。Project Owner 負責決定修改 Project、修改 ProjectSchema，或維持現有版本。
 
 ## Project List
 
-所有完成 Audit 的專案，均應登錄於 `PROJECT-LIST.md`。
+所有完成導入、audit 或整改的專案，均應登錄於 `PROJECT-LIST.md`。
 
 Project List 用於：
 

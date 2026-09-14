@@ -13,7 +13,9 @@
 
 | Project ID | 專案名稱 | Repository 路徑 | Owner | 採用版本 | 最後驗證日期 | 驗證狀態 | 備註 |
 |---|---|---|---|---|---|---|---|
-| ble_6axis_imu | BLE 6-Axis IMU Toolset | `C:\Project\BLE-6axis-Imu` | Nick | v0.0 | 2026-08-24 | partial | README 已標示 Project Schema 版本；docs/artifacts-index 結構已大致符合建議目錄（見第 10 節）。已知落差：root 存在 `product/`、`tmp/`（含 `__pycache__` 與一支腳本 `verify_v03_ble.py`）等不在建議 root 清單內的內容，尚未經 Project Owner 確認搬移，未執行 P0-P4 完整整改流程。 |
+| ble_6axis_imu | BLE 6-Axis IMU Toolset | `C:\Project\BLE-6axis-Imu` | Nick | v0.0 | 2026-09-02 | partial | 已依角色分類 root `product/` 文件至 `docs/hardware/`、`docs/architecture/`、`docs/verification/` 與 `docs/engineering-notes/`，並在 PROJECT.md 定義目錄責任；見 [document-classification-2026-09-02.md](project-feedback/ble_6axis_imu/document-classification-2026-09-02.md)。尚未執行完整 P0-P4 audit，故維持 partial。 |
+| gamepad_32f247 | Gamepad 32F247 / AT2526 | `C:\Project\gamepad-32f247` | Nick | v0.0 | 2026-09-14 | partial | 已完成 P1-P5 模範化組織重構，主要分支為 `restructure/model-layout`；案例紀錄見 [case-studies/gamepad-32f247](case-studies/gamepad-32f247/README.md)。firmware source 大範圍搬移需由 Project Owner 驗證後再處理，故維持 partial。 |
+| 2026_inductance_kb | 2026 Inductance Keyboard | `C:\Project\2026_inductance_kb` | Nick | v0.0 | 2026-09-13 | pending | 僅完成 read-only intake 回饋，尚未執行實體歸檔或整改；見 [project-intake-file-structure-2026-09-13.md](project-feedback/2026_inductance_kb/project-intake-file-structure-2026-09-13.md)。 |
 
 ## 驗證狀態定義
 

@@ -1,0 +1,19 @@
+# Project Feedback
+
+本目錄保存各專案導入 ProjectSchema 時回收的規範修訂建議。
+
+Feedback 是規範演進的來源，不是專案備份區。若回饋需要提及專案檔案，應描述檔案角色、路徑、分類問題與治理判斷，不應複製專案 artifact 本體。
+
+## 回饋處理原則
+
+1. 先保留原始觀察，再抽象成可泛化規則。
+2. 區分 `proposed`、`accepted`、`rejected`、`superseded` 狀態。
+3. 被接受的回饋應進入 ProjectSchema 條文或下一版草案。
+4. 每次 ProjectSchema 改版都應回查 `PROJECT-LIST.md` 的專案相容性。
+
+## 已登錄回饋
+
+| Project ID | 回饋主題 |
+|---|---|
+| `ble_6axis_imu` | 文件分類應依責任契約，不依模糊目錄名稱。 |
+| `2026_inductance_kb` | 整改前必須先做 project intake、root confirmation 與 source evidence 分流。 |
