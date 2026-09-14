@@ -24,7 +24,7 @@
 |---|---|---|---|
 | `ble_6axis_imu` | v0.0 | needs-review | 檢查既有 `docs/hardware/`、`docs/architecture/`、`docs/verification/`、`docs/engineering-notes/` 是否符合 v0.1 文件責任分類；確認 source evidence 是否需要補登。 |
 | `gamepad_32f247` | v0.0 | needs-review | 檢查 `docs/source/` 與 artifact boundary 是否需要補強；firmware source 大範圍搬移仍需 Project Owner 驗證後才可升級為 compliant。 |
-| `2026_inductance_kb` | v0.0 | pending | 下一次 intake / audit 應直接採用 v0.1；先確認真實專案根目錄、source evidence、confidentiality 與 Git eligibility。 |
+| `POC_Inductance_KB` | v0.1 | pending | 取代前專案已移除登記；初次 intake / audit 應直接採用 v0.1，先確認真實專案根目錄、source evidence、confidentiality 與 Git eligibility。 |
 
 ## 同步完成條件
 

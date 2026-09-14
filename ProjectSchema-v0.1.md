@@ -2,7 +2,7 @@
 
 ## 版本摘要
 
-`v0.1` 由 `v0.0` 升版而來，主要吸收 `gamepad_32f247`、`ble_6axis_imu` 與 `2026_inductance_kb` 的治理回饋。
+`v0.1` 由 `v0.0` 升版而來，主要吸收 `gamepad_32f247`、`ble_6axis_imu` 與 Inductance Keyboard POC intake 的治理回饋。
 
 本版新增 ProjectSchema governance repository 的收納邊界、Project feedback 規則、正式 audit 前的 Project intake 階段，以及 source evidence / canonical 文件 / artifact 的分流規則。
 

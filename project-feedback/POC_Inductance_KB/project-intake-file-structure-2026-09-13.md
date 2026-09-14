@@ -1,10 +1,12 @@
-# 2026 Inductance Keyboard Project Intake file-structure feedback
+# POC Inductance Keyboard Project Intake file-structure feedback
 
-Date: 2026-09-13  
-Project ID: `2026_inductance_kb`  
-Integration repository: `C:\Project\2026_Inductance_KB`  
-ProjectSchema baseline: v0.0  
-Feedback status: proposed; physical project archival not yet executed
+Date: 2026-09-13
+Project ID: `POC_Inductance_KB`
+Integration repository: `C:\Project\POC_Inductance_KB`
+ProjectSchema baseline: v0.0
+Feedback status: accepted into ProjectSchema v0.1 as intake guidance; physical project archival not yet executed
+
+Note: this record was originally captured during a read-only review of the replaced induction keyboard workspace. The active follow-up project is `POC_Inductance_KB`; do not use the replaced workspace as a ProjectSchema adoption target.
 
 ## Problem observed
 
@@ -12,7 +14,7 @@ This project started with a typical incomplete intake package: a short correspon
 
 ProjectSchema v0.0 provides sound general rules for inventory, canonical documentation, artifact boundaries, conservative migration and verification. However, the following intake-stage decisions remain ambiguous:
 
-1. The absolute project root is not a mandatory recorded field before audit or file movement. In this case, an empty similarly named workspace was initially mistaken for `C:\Project\2026_Inductance_KB`; the erroneous changes were fully rolled back.
+1. The absolute project root is not a mandatory recorded field before audit or file movement. In this case, an empty similarly named workspace was initially mistaken for the replaced induction keyboard workspace; the erroneous changes were fully rolled back.
 2. Original supplied documents are not explicitly separated from project-authored canonical documents.
 3. Vendor EVB hardware files can plausibly be classified as vendor material, hardware truth, or artifacts.
 4. Email exports and short correspondence notes have no standard intake location.
@@ -114,6 +116,6 @@ If the selected root is empty, lacks expected intake files, or is only a similar
 
 ## Validation status
 
-This proposal is based on a read-only inventory of `C:\Project\2026_Inductance_KB` and comparison with ProjectSchema v0.0. It has not yet been validated by physically archiving that project. After the real archival is performed, this record should be updated with the final move map, exceptions and verification results.
+This proposal is based on a read-only inventory of the replaced induction keyboard workspace and comparison with ProjectSchema v0.0. It has not yet been validated by physically archiving the active `POC_Inductance_KB` project. After the real archival is performed, this record should be updated with the final move map, exceptions and verification results.
 
-This feedback contains no customer, vendor or product asset from the 2026 Inductance Keyboard project.
+This feedback contains no customer, vendor or product asset from the induction keyboard project.
