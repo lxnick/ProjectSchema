@@ -20,32 +20,6 @@
 
 若整改需要保存工具、壓縮備份或 artifact，應放在被整改專案自己的 artifact 區、指定的外部儲存位置，或由 Project Owner 指定的專案歸屬位置。`ProjectSchema` 只記錄其路徑、版本、checksum、用途與處理決策。
 
-### 2.1 ProjectSchema 可保存的治理資料
-
-`ProjectSchema` 可以保存下列資料，前提是內容本身不包含被整改專案的 artifact 或受限制原始資料：
-
-1. 通用治理規範與流程文件。
-2. 專案採用版本、驗證狀態與相容性登記。
-3. Project feedback、修訂建議、決策紀錄。
-4. Case study、audit 摘要、整改計畫、執行紀錄。
-5. 可複用的 intake、audit、feedback、case study 範本。
-
-Case study 是治理紀錄，不是專案資料鏡像。若 case study 需要引用專案 artifact，應只記錄 artifact 在原專案或外部 storage 的位置、版本、checksum、用途與決策，不得複製 artifact 本體到 `ProjectSchema`。
-
-### 2.2 Project feedback 規則
-
-各專案整改過程中發現的可泛化問題，應回饋到 `ProjectSchema`，而不是只留在單一專案。
-
-回饋至少應描述：
-
-1. 問題發生的專案與日期。
-2. 觸發問題的目錄、文件分類、Git 邊界或 artifact 管理情境。
-3. 問題是否能形成跨專案規則。
-4. 建議新增、修改或廢止的 ProjectSchema 條文。
-5. 可能受影響的既有專案。
-
-回饋狀態應區分為 `proposed`、`accepted`、`rejected` 或 `superseded`。被接受的回饋應進入下一版 ProjectSchema 或目前版本的明確補充條文。
-
 ## 3. 核心原則
 
 1. 先盤點，再整改。
@@ -56,8 +30,6 @@ Case study 是治理紀錄，不是專案資料鏡像。若 case study 需要引
 6. Repository 應保存可維護的原始碼、核心文件、建置腳本、版本索引與可重建資訊。
 7. Binary release、第三方工具、vendor SDK、歷史封包應用 artifact storage 管理，不應無限制混入 source tree。
 8. 每個整改動作都應可追溯、可回復、可驗證。
-9. 正式 audit 前必須先確認真實專案根目錄，避免在錯誤 workspace、空目錄或同名替身上執行整改。
-10. 原始收到資料、source evidence、working copy、canonical 文件與 artifact 必須先分清楚，再決定是否進 Git。
 
 ## 4. 高層次組織重構原則
 
@@ -114,20 +86,12 @@ Source 應清楚、可 review、可 build。Artifact 應可取得、可驗證、
 
 1. `README.md`：第一次進專案的人要看的入口。
 2. `docs/index.md`：所有文件的導覽。
-3. `docs/product/`：使用者可見需求、使用情境、功能行為與產品契約。
-4. `docs/architecture/`：跨模組設計、狀態機、系統邊界與架構決策。
-5. `docs/hardware/`：PCBA、pin definition、wiring、power、electrical truth。
-6. `docs/protocol/`：wire contract、command、frame、descriptor、相容性規則。
-7. `docs/verification/`：可重複驗證程序、acceptance criteria、regression pattern。
-8. `docs/project/`：交付、移轉、決策、時程、治理與專案管理紀錄。
-9. `docs/engineering-notes/`：工程研究、歷史調查、debug、一次性分析。
-10. `docs/source/`：原始收到資料與 source evidence 的登記或受控副本。
-11. `docs/customer/`：若專案需要保留客戶相關 canonical 文件，可作為 `docs/source/customer/` 或 `docs/product/` 的補充分區。
-12. `docs/manuals/`：本專案產出的正式手冊。
-13. `docs/outgoing-reports/`：正式發出報告，需和收到的客戶/供應商文件區隔。
-14. `artifacts-index/`：artifact inventory，不取代文件內容。
-
-文件分類應依「文件負責維護的契約」判斷，而不是依檔名、來源部門或模糊的 `product`、`external`、`document` 等目錄名判斷。例如 pin definition 應屬於 hardware truth；feature behavior 才屬於 product contract；測試步驟與 acceptance criteria 應屬於 verification。
+3. `docs/project/`：產品、專案背景、架構總覽。
+4. `docs/customer/`：客戶提供或客戶相關文件。
+5. `docs/manuals/`：本專案產出的正式手冊。
+6. `docs/outgoing-reports/`：正式發出報告。
+7. `docs/engineering-notes/`：工程研究、實驗、debug、descriptor notes。
+8. `artifacts-index/`：artifact inventory，不取代文件內容。
 
 ### 4.5 命名要穩定、可預測、可 script
 
@@ -393,16 +357,6 @@ project-root/
 |   |-- index.md
 |   |-- architecture/
 |   |-- hardware/
-|   |-- product/
-|   |-- protocol/
-|   |-- verification/
-|   |-- project/
-|   |-- engineering-notes/
-|   |-- source/
-|   |   |-- correspondence/
-|   |   |-- customer/
-|   |   |-- vendor/
-|   |   `-- hardware/
 |   |-- firmware/
 |   |-- software/
 |   |-- manufacturing/
@@ -431,47 +385,8 @@ project-root/
 4. `tools-src/` 放工具原始碼，不放大型工具 binary。
 5. `third_party/` 放必要 vendor source 或版本說明，不放無限制下載包。
 6. `artifacts-index/` 放外部 artifact 索引，不放 artifact 本體，除非專案明確採用 Git LFS。
-7. `docs/source/` 用於標記與管理 source evidence，不應和專案自行整理後的 canonical 文件混在一起。
-8. `docs/source/correspondence/` 放 email、會議紀錄、客戶往返資料的登記或受控副本。
-9. `docs/source/customer/` 放客戶提供原始文件的登記或受控副本。
-10. `docs/source/vendor/<vendor>/<part>/` 放供應商提供原始資料、datasheet、EVB 文件或 SDK 來源說明。
-11. `docs/source/hardware/<board>/` 放硬體板件相關來源證據、原始 pin/wiring/EVB 資料。
-
-### 10.1 Source evidence 與 canonical 文件
-
-收到的外部資料不應直接等同於專案 canonical 文件。正式整理前應先判斷其角色：
-
-1. `source evidence`：原始收到資料，用於追溯來源，不一定適合直接作為專案文件。
-2. `working copy`：整理中的中間版本。
-3. `canonical`：專案採用並維護的正式文件。
-4. `superseded`：已被新版本取代，但仍需追溯。
-5. `artifact`：不適合進 Git，應由 artifact 管理保存。
-
-每個 source evidence 至少應記錄：
-
-1. 原始路徑與目前路徑。
-2. 檔案類型。
-3. 來源、owner、版本或日期。
-4. SHA-256 checksum。
-5. 可讀性狀態：`readable`、`partial`、`protected`、`corrupt`、`unsupported`。
-6. 機密性與再散布限制。
-7. Git eligibility。
-8. canonical role。
-9. archive relationship，例如 zip 與展開目錄、email 與附件、供應商包與局部引用文件。
 
 ## 11. 標準整改流程
-
-### 第零階段：Project intake
-
-正式 audit 或整改前，必須先完成 Project intake。此階段的目的是確認「正在整理的是正確專案」，並建立來源資料邊界。
-
-1. 確認絕對專案根路徑。
-2. 確認該路徑不是空目錄、錯誤 workspace、暫存目錄或同名替身。
-3. 記錄目前 git repository 狀態與遠端狀態。
-4. 先盤點收到的文件、壓縮包、email、vendor SDK、客戶資料與展開目錄。
-5. 區分 source evidence、working copy、canonical 文件、superseded 文件與 artifact。
-6. 記錄可讀性、機密性、再散布限制與 Git eligibility。
-7. 無法確認唯一副本、真實根目錄、機密邊界或 canonical role 時，停止整改並請 Project Owner 判斷。
 
 ### 第一階段：凍結與備份
 

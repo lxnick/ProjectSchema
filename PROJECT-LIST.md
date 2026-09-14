@@ -7,15 +7,22 @@
 - 專案第一次採用 ProjectSchema 時，在下表新增一列並 commit。
 - 專案應於自己的 `README.md` 明確標示 `Project Schema : vX.Y.Z`，此表的『採用版本』應與該標示一致。
 - ProjectSchema 改版後，專案重新驗證相容性時更新『最後驗證日期』與『驗證狀態』。
+- ProjectSchema 已發布新版但專案尚未驗證時，不得直接改採用版本；應先在備註或 `schema-sync/` 中標記 `needs-review`。
 - 專案停用或不再遵循時，狀態改為 `retired`，**保留列**以維持歷史，不要刪除。
 
 ## 登記表
 
 | Project ID | 專案名稱 | Repository 路徑 | Owner | 採用版本 | 最後驗證日期 | 驗證狀態 | 備註 |
 |---|---|---|---|---|---|---|---|
-| ble_6axis_imu | BLE 6-Axis IMU Toolset | `C:\Project\BLE-6axis-Imu` | Nick | v0.0 | 2026-09-02 | partial | 已依角色分類 root `product/` 文件至 `docs/hardware/`、`docs/architecture/`、`docs/verification/` 與 `docs/engineering-notes/`，並在 PROJECT.md 定義目錄責任；見 [document-classification-2026-09-02.md](project-feedback/ble_6axis_imu/document-classification-2026-09-02.md)。尚未執行完整 P0-P4 audit，故維持 partial。 |
-| gamepad_32f247 | Gamepad 32F247 / AT2526 | `C:\Project\gamepad-32f247` | Nick | v0.0 | 2026-09-14 | partial | 已完成 P1-P5 模範化組織重構，主要分支為 `restructure/model-layout`；案例紀錄見 [case-studies/gamepad-32f247](case-studies/gamepad-32f247/README.md)。firmware source 大範圍搬移需由 Project Owner 驗證後再處理，故維持 partial。 |
-| 2026_inductance_kb | 2026 Inductance Keyboard | `C:\Project\2026_inductance_kb` | Nick | v0.0 | 2026-09-13 | pending | 僅完成 read-only intake 回饋，尚未執行實體歸檔或整改；見 [project-intake-file-structure-2026-09-13.md](project-feedback/2026_inductance_kb/project-intake-file-structure-2026-09-13.md)。 |
+| ble_6axis_imu | BLE 6-Axis IMU Toolset | `C:\Project\BLE-6axis-Imu` | Nick | v0.0 | 2026-09-02 | partial | 已依角色分類 root `product/` 文件至 `docs/hardware/`、`docs/architecture/`、`docs/verification/` 與 `docs/engineering-notes/`，並在 PROJECT.md 定義目錄責任；見 [document-classification-2026-09-02.md](project-feedback/ble_6axis_imu/document-classification-2026-09-02.md)。受 v0.1 文件責任分類影響，需依 [ProjectSchema-v0.1-sync-notice.md](schema-sync/ProjectSchema-v0.1-sync-notice.md) 重新檢查後再升版。 |
+| gamepad_32f247 | Gamepad 32F247 / AT2526 | `C:\Project\gamepad-32f247` | Nick | v0.0 | 2026-09-14 | partial | 已完成 P1-P5 模範化組織重構，主要分支為 `restructure/model-layout`；案例紀錄見 [case-studies/gamepad-32f247](case-studies/gamepad-32f247/README.md)。受 v0.1 Project intake、source evidence 與 artifact boundary 規則影響，需同步檢查後再升版。 |
+| 2026_inductance_kb | 2026 Inductance Keyboard | `C:\Project\2026_inductance_kb` | Nick | v0.0 | 2026-09-13 | pending | 僅完成 read-only intake 回饋，尚未執行實體歸檔或整改；見 [project-intake-file-structure-2026-09-13.md](project-feedback/2026_inductance_kb/project-intake-file-structure-2026-09-13.md)。下一次 intake / audit 應直接採用 v0.1。 |
+
+## 版本同步通知
+
+| ProjectSchema 版本 | 發布日期 | 同步通知 | 受影響專案 |
+|---|---|---|---|
+| v0.1 | 2026-09-14 | [ProjectSchema-v0.1-sync-notice.md](schema-sync/ProjectSchema-v0.1-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `2026_inductance_kb` |
 
 ## 驗證狀態定義
 

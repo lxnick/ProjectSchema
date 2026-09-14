@@ -9,10 +9,12 @@ ProjectSchema 是專案治理規範中心，用來保存跨專案共用的目錄
 目前通用規則檔固定放置於本目錄：
 
 ```text
-ProjectSchema-v0.0.md
+ProjectSchema-v0.1.md
 ```
 
 所有其他專案進行 intake、audit、整理與整改時，應以此檔案作為通用規則來源，避免誤用 `C:\Project` 根目錄或其他專案中的暫存版本。
+
+歷史版本應保留，不得就地覆寫已發布版本。若規則內容有實質變更，應新增 `ProjectSchema-vX.Y.md`，並在 `PROJECT-LIST.md` 與 `schema-sync/` 中標記受影響專案的同步狀態。
 
 ## 收納邊界
 
@@ -39,21 +41,25 @@ ProjectSchema 不保存：
 ```text
 ProjectSchema/
 |-- README.md
+|-- ProjectSchema-v0.1.md
 |-- ProjectSchema-v0.0.md
 |-- PROJECT-LIST.md
 |-- case-studies/
 |   `-- <project-id>/
 |-- project-feedback/
 |   `-- <project-id>/
+|-- schema-sync/
 `-- templates/
 ```
 
 | 路徑 | 用途 |
 |---|---|
-| `ProjectSchema-v0.0.md` | 目前治理規範與整改規則。 |
+| `ProjectSchema-v0.1.md` | 目前治理規範與整改規則。 |
+| `ProjectSchema-v0.0.md` | 歷史發布版，供仍採用 v0.0 的專案追溯。 |
 | `PROJECT-LIST.md` | 採用 ProjectSchema 的專案登記與驗證狀態。 |
 | `project-feedback/` | 從各專案整改、導入或事故中回收的規範修訂建議。 |
 | `case-studies/` | 只保存治理案例、audit、整改計畫與決策紀錄；不得放入專案 artifact。 |
+| `schema-sync/` | ProjectSchema 升版時給既有專案的同步通知與相容性檢查清單。 |
 | `templates/` | 可複用的 intake、feedback、case study 範本。 |
 
 ## 修訂循環
@@ -79,7 +85,7 @@ ProjectSchema 採用版本管理。
 每個專案應於自己的 `README.md` 中明確標示：
 
 ```text
-Project Schema : v0.0
+Project Schema : v0.1
 ```
 
 ProjectSchema 的規範定義於：
