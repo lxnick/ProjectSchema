@@ -17,3 +17,4 @@ Feedback 是規範演進的來源，不是專案備份區。若回饋需要提�
 |---|---|
 | `ble_6axis_imu` | 文件分類應依責任契約，不依模糊目錄名稱。 |
 | `POC_Inductance_KB` | 取代前 intake 觀察：整改前必須先做 project intake、root confirmation 與 source evidence 分流。 |
+| `POC_Inductance_KB` | OM6627 廠商資料整理回饋：新增 `PROJECT-FILE.md` 作為常用檔案索引。 |

@@ -9,7 +9,7 @@ ProjectSchema 是專案治理規範中心，用來保存跨專案共用的目錄
 目前通用規則檔固定放置於本目錄：
 
 ```text
-ProjectSchema-v0.1.md
+ProjectSchema-v0.2.md
 ```
 
 所有其他專案進行 intake、audit、整理與整改時，應以此檔案作為通用規則來源，避免誤用 `C:\Project` 根目錄或其他專案中的暫存版本。
@@ -41,6 +41,7 @@ ProjectSchema 不保存：
 ```text
 ProjectSchema/
 |-- README.md
+|-- ProjectSchema-v0.2.md
 |-- ProjectSchema-v0.1.md
 |-- ProjectSchema-v0.0.md
 |-- PROJECT-LIST.md
@@ -54,7 +55,8 @@ ProjectSchema/
 
 | 路徑 | 用途 |
 |---|---|
-| `ProjectSchema-v0.1.md` | 目前治理規範與整改規則。 |
+| `ProjectSchema-v0.2.md` | 目前治理規範與整改規則。 |
+| `ProjectSchema-v0.1.md` | 歷史發布版，供仍採用 v0.1 的專案追溯。 |
 | `ProjectSchema-v0.0.md` | 歷史發布版，供仍採用 v0.0 的專案追溯。 |
 | `PROJECT-LIST.md` | 採用 ProjectSchema 的專案登記與驗證狀態。 |
 | `project-feedback/` | 從各專案整改、導入或事故中回收的規範修訂建議。 |
@@ -85,7 +87,7 @@ ProjectSchema 採用版本管理。
 每個專案應於自己的 `README.md` 中明確標示：
 
 ```text
-Project Schema : v0.1
+Project Schema : v0.2
 ```
 
 ProjectSchema 的規範定義於：

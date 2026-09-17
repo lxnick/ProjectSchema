@@ -14,14 +14,15 @@
 
 | Project ID | 專案名稱 | Repository 路徑 | Owner | 採用版本 | 最後驗證日期 | 驗證狀態 | 備註 |
 |---|---|---|---|---|---|---|---|
-| ble_6axis_imu | BLE 6-Axis IMU Toolset | `C:\Project\BLE-6axis-Imu` | Nick | v0.0 | 2026-09-02 | partial | 已依角色分類 root `product/` 文件至 `docs/hardware/`、`docs/architecture/`、`docs/verification/` 與 `docs/engineering-notes/`，並在 PROJECT.md 定義目錄責任；見 [document-classification-2026-09-02.md](project-feedback/ble_6axis_imu/document-classification-2026-09-02.md)。受 v0.1 文件責任分類影響，需依 [ProjectSchema-v0.1-sync-notice.md](schema-sync/ProjectSchema-v0.1-sync-notice.md) 重新檢查後再升版。 |
-| gamepad_32f247 | Gamepad 32F247 / AT2526 | `C:\Project\gamepad-32f247` | Nick | v0.0 | 2026-09-14 | partial | 已完成 P1-P5 模範化組織重構，主要分支為 `restructure/model-layout`；案例紀錄見 [case-studies/gamepad-32f247](case-studies/gamepad-32f247/README.md)。受 v0.1 Project intake、source evidence 與 artifact boundary 規則影響，需同步檢查後再升版。 |
-| POC_Inductance_KB | POC Inductance Keyboard | `C:\Project\POC_Inductance_KB` | Nick | v0.1 | 2026-09-14 | pending | 取代前專案已移除登記；尚未執行正式 intake / audit。取代前 read-only 回饋已改掛於 [project-intake-file-structure-2026-09-13.md](project-feedback/POC_Inductance_KB/project-intake-file-structure-2026-09-13.md)，初次整理應直接採用 v0.1。 |
+| ble_6axis_imu | BLE 6-Axis IMU Toolset | `C:\Project\BLE-6axis-Imu` | Nick | v0.0 | 2026-09-02 | partial | 已依角色分類 root `product/` 文件至 `docs/hardware/`、`docs/architecture/`、`docs/verification/` 與 `docs/engineering-notes/`，並在 PROJECT.md 定義目錄責任；見 [document-classification-2026-09-02.md](project-feedback/ble_6axis_imu/document-classification-2026-09-02.md)。受 v0.1 文件責任分類與 v0.2 `PROJECT-FILE.md` 規則影響，需依同步通知重新檢查後再升版。 |
+| gamepad_32f247 | Gamepad 32F247 / AT2526 | `C:\Project\gamepad-32f247` | Nick | v0.0 | 2026-09-14 | partial | 已完成 P1-P5 模範化組織重構，主要分支為 `restructure/model-layout`；案例紀錄見 [case-studies/gamepad-32f247](case-studies/gamepad-32f247/README.md)。受 v0.1 Project intake、source evidence、artifact boundary 與 v0.2 `PROJECT-FILE.md` 規則影響，需同步檢查後再升版。 |
+| POC_Inductance_KB | POC Inductance Keyboard | `C:\Project\POC_Inductance_KB` | Nick | v0.1 | 2026-09-14 | partial | 已完成 Initial intake、checksum、source evidence／canonical／artifact 分流與第一批正式歸檔；機密交付物存於專案 ignored `local-artifacts/`，Claude 一般資料歸為 engineering research。完整 audit 尚待執行。見 [project-intake-file-structure-2026-09-13.md](project-feedback/POC_Inductance_KB/project-intake-file-structure-2026-09-13.md)。受 v0.2 `PROJECT-FILE.md` 規則影響，需補建索引後再升版。 |
 
 ## 版本同步通知
 
 | ProjectSchema 版本 | 發布日期 | 同步通知 | 受影響專案 |
 |---|---|---|---|
+| v0.2 | 2026-09-17 | [ProjectSchema-v0.2-sync-notice.md](schema-sync/ProjectSchema-v0.2-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB` |
 | v0.1 | 2026-09-14 | [ProjectSchema-v0.1-sync-notice.md](schema-sync/ProjectSchema-v0.1-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB` |
 
 ## 驗證狀態定義
