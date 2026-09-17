@@ -2,7 +2,7 @@
 
 - 目標專案：`C:\Project\gamepad-32f247`
 - 更新時間：2026-07-09 18:52:05 +08:00
-- 狀態：已依 Project Owner 決策完成 P1 實作並 staging。
+- 狀態：已依 Project Owner 決策完成；本文件為歷史決策紀錄。
 
 ## 已確認並執行
 

@@ -4,6 +4,7 @@ Date: 2026-09-02
 Project ID: `ble_6axis_imu`
 Integration repository: `C:\Project\BLE-6axis-Imu`
 ProjectSchema baseline: v0.0
+Feedback status: accepted into ProjectSchema v0.1
 
 ## Problem observed
 
@@ -35,9 +36,9 @@ When a document crosses categories, it is placed according to the contract it ow
 - The former CS=P1.06 wiring plan was retained as a superseded engineering note; the canonical hardware wiring now records CS=P1.09.
 - `PROJECT.md` now defines directory responsibilities and requires `docs/index.md` updates when canonical documents move.
 
-## Proposed reusable ProjectSchema guidance
+## Accepted reusable ProjectSchema guidance
 
-Future ProjectSchema revisions should explicitly distinguish product requirements from the broad phrase “product-related files,” recommend `docs/architecture/` and `docs/verification/` as first-class categories when applicable, and state that classification follows the owned contract:
+ProjectSchema v0.1 adopted guidance that distinguishes product requirements from the broad phrase “product-related files,” recommends `docs/architecture/` and `docs/verification/` as first-class categories when applicable, and states that classification follows the owned contract:
 
 1. product: what the product must do;
 2. architecture: how responsibilities and states span components;
@@ -48,3 +49,7 @@ Future ProjectSchema revisions should explicitly distinguish product requirement
 7. engineering notes: dated evidence and history.
 
 This feedback records a validated project integration result; it does not store any BLE 6-Axis IMU project asset in ProjectSchema.
+
+## ProjectSchema impact
+
+This feedback is incorporated into `ProjectSchema-v0.1.md` and retained in `ProjectSchema-v0.2.md` through the document responsibility, canonical ownership and engineering-history guidance.

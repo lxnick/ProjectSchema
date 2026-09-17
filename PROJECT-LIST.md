@@ -5,9 +5,10 @@
 ## 使用方式
 
 - 專案第一次採用 ProjectSchema 時，在下表新增一列並 commit。
-- 專案應於自己的 `README.md` 明確標示 `Project Schema : vX.Y.Z`，此表的『採用版本』應與該標示一致。
+- 專案應於自己的 `README.md` 明確標示 `Project Schema : vMAJOR.MINOR`，代表採用該相容系列；此表的「採用版本」應與該標示一致。
+- 若 audit、同步或合規驗證需要精確重現，應在備註或對應證據文件記錄實際檢查的完整 `vMAJOR.MINOR.PATCH` revision。歷史兩段版本 `vX.Y` 等同 `vX.Y.0`。
 - ProjectSchema 改版後，專案重新驗證相容性時更新『最後驗證日期』與『驗證狀態』。
-- ProjectSchema 已發布新版但專案尚未驗證時，不得直接改採用版本；應先在備註或 `schema-sync/` 中標記 `needs-review`。
+- ProjectSchema 發布 `MAJOR` 或 `MINOR` 更新後，確認受影響但尚未驗證的專案不得直接改採用版本；應先在備註或 `schema-sync/` 中標記 `needs-review`。`PATCH` 更新不得改變專案義務或合規判定，因此不要求重新驗證。
 - 專案停用或不再遵循時，狀態改為 `retired`，**保留列**以維持歷史，不要刪除。
 
 ## 登記表

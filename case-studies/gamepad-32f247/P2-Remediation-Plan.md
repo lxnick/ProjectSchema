@@ -2,7 +2,9 @@
 
 - 目標專案：`C:\Project\gamepad-32f247`
 - 更新時間：2026-07-09 20:30:00 +08:00
-- 狀態：P2 release、firmware、download 本輪整理完成；目標專案變更已加入 Git index，尚未 commit。
+- 狀態：已完成並納入後續整改基準；本文件為歷史計畫與執行快照。仍未決事項以 `P2-Decision-List.md` 為準。
+
+下列 staged／尚未 commit 敘述記錄的是 2026-07-09 當時的執行現場，不代表目前 working tree 狀態。
 
 ## 1. P2 目標
 

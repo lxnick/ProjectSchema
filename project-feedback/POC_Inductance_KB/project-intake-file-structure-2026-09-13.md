@@ -4,7 +4,7 @@ Date: 2026-09-13
 Project ID: `POC_Inductance_KB`
 Integration repository: `C:\Project\POC_Inductance_KB`
 ProjectSchema baseline: v0.0
-Feedback status: accepted into ProjectSchema v0.1 as intake guidance; physical project archival not yet executed
+Feedback status: accepted into ProjectSchema v0.1; partially validated by the active project intake and first archival batch
 
 Note: this record was originally captured during a read-only review of the replaced induction keyboard workspace. The active follow-up project is `POC_Inductance_KB`; do not use the replaced workspace as a ProjectSchema adoption target.
 
@@ -116,6 +116,8 @@ If the selected root is empty, lacks expected intake files, or is only a similar
 
 ## Validation status
 
-This proposal is based on a read-only inventory of the replaced induction keyboard workspace and comparison with ProjectSchema v0.0. It has not yet been validated by physically archiving the active `POC_Inductance_KB` project. After the real archival is performed, this record should be updated with the final move map, exceptions and verification results.
+This proposal originated from a read-only inventory of the replaced induction keyboard workspace and comparison with ProjectSchema v0.0. The active `POC_Inductance_KB` project subsequently completed initial intake, checksum recording, source-evidence/canonical/artifact separation and a first formal archival batch. Those results validate the core intake guidance and supported its acceptance into ProjectSchema v0.1.
+
+Validation remains partial: the active project still requires a complete audit and v0.2 `PROJECT-FILE.md` verification. Final exceptions and verification results should be recorded when those activities are complete.
 
 This feedback contains no customer, vendor or product asset from the induction keyboard project.

@@ -14,7 +14,32 @@ ProjectSchema-v0.2.md
 
 所有其他專案進行 intake、audit、整理與整改時，應以此檔案作為通用規則來源，避免誤用 `C:\Project` 根目錄或其他專案中的暫存版本。
 
-歷史版本應保留，不得就地覆寫已發布版本。若規則內容有實質變更，應新增 `ProjectSchema-vX.Y.md`，並在 `PROJECT-LIST.md` 與 `schema-sync/` 中標記受影響專案的同步狀態。
+歷史版本應保留，不得就地覆寫已發布版本。若正式規則有任何發布後修訂，應依下列版本政策新增 `ProjectSchema-vMAJOR.MINOR.PATCH.md`；若屬 `MAJOR` 或 `MINOR` 變更，並應在 `PROJECT-LIST.md` 與 `schema-sync/` 中標記受影響專案的同步狀態。
+
+## 版本政策
+
+ProjectSchema 使用治理用途的 `vMAJOR.MINOR.PATCH` 版本格式：
+
+| 版本欄位 | 使用時機 | 專案同步要求 |
+|---|---|---|
+| `MAJOR` | 不相容的治理模型變更，例如移除既有規則、改變核心責任邊界或要求大範圍遷移。 | 原則上所有採用專案都必須重新評估；不適用者仍應記錄判斷。 |
+| `MINOR` | 新增或實質改變必要文件、完成標準、分類、intake、audit、整改、Git 或 artifact 管理要求。 | 只將實際受影響的專案標記為 `needs-review`，完成相容性檢查後才可升版。 |
+| `PATCH` | 錯字、連結、範例或表述釐清；不得新增或移除專案義務，也不得改變合規判定。 | 自動與同一 `MAJOR.MINOR` 系列相容，不要求專案重新驗證或修改採用標示。 |
+
+既有的 `v0.0`、`v0.1`、`v0.2` 分別視為 `v0.0.0`、`v0.1.0`、`v0.2.0` 的歷史簡寫，不回溯改名。未來若發布 patch，應建立新的完整版本檔，例如 `ProjectSchema-v0.2.1.md`；已發布版本仍不得就地覆寫。
+
+專案 README 與 `PROJECT-LIST.md` 使用 `vMAJOR.MINOR` 記錄所採用的相容系列，例如 `Project Schema : v0.2`。需要精確稽核時，應在 audit、驗證證據或同步紀錄中另記實際檢查的完整 revision，例如 `v0.2.1`。
+
+Feedback、case study、登記表或其他治理紀錄的狀態校正，如果沒有修改正式 ProjectSchema 規則，不構成版本發布。是否升版應依變更對專案義務與合規判定的影響決定，而不是依修改檔案數量決定。
+
+### 版本發布與同步判定
+
+1. 先判斷變更是否修改正式 ProjectSchema 規則；若否，只作治理紀錄維護。
+2. 若修改正式規則，判斷屬於 `PATCH`、`MINOR` 或 `MAJOR`，並建立新版本檔，不覆寫舊版。
+3. `MAJOR` 或 `MINOR` 發布時，必須建立 `schema-sync/` 通知，列出變更、適用條件、受影響專案、必要動作與完成證據。
+4. `PATCH` 可記錄修訂摘要，但不得將既有專案標記為 `needs-review`。
+5. 只有確認受影響且尚未完成相容性檢查的專案，才標記為 `needs-review`；不得因版本發布而機械式標記所有專案。
+6. 同步完成後，更新 `PROJECT-LIST.md` 的採用系列、最後驗證日期、驗證狀態與證據連結。
 
 ## 收納邊界
 
@@ -42,6 +67,7 @@ ProjectSchema 不保存：
 ProjectSchema/
 |-- README.md
 |-- ProjectSchema-v0.2.md
+|-- ProjectSchema-vMAJOR.MINOR.PATCH.md (未來正式版本使用)
 |-- ProjectSchema-v0.1.md
 |-- ProjectSchema-v0.0.md
 |-- PROJECT-LIST.md
@@ -56,6 +82,7 @@ ProjectSchema/
 | 路徑 | 用途 |
 |---|---|
 | `ProjectSchema-v0.2.md` | 目前治理規範與整改規則。 |
+| `ProjectSchema-vMAJOR.MINOR.PATCH.md` | 未來完整三段式版本；patch 只允許不改變專案義務或合規判定的修正。 |
 | `ProjectSchema-v0.1.md` | 歷史發布版，供仍採用 v0.1 的專案追溯。 |
 | `ProjectSchema-v0.0.md` | 歷史發布版，供仍採用 v0.0 的專案追溯。 |
 | `PROJECT-LIST.md` | 採用 ProjectSchema 的專案登記與驗證狀態。 |
@@ -93,10 +120,10 @@ Project Schema : v0.2
 ProjectSchema 的規範定義於：
 
 ```text
-ProjectSchema-vX.Y.md
+ProjectSchema-vMAJOR.MINOR.PATCH.md
 ```
 
-不同版本間的規範可能不同，專案可依需求逐步升級。
+既有 `ProjectSchema-v0.0.md`、`ProjectSchema-v0.1.md`、`ProjectSchema-v0.2.md` 為歷史兩段式檔名。不同 `MAJOR.MINOR` 系列間的規範可能不同，專案可依需求逐步升級；同系列 `PATCH` 不改變採用義務。
 
 ## Project Audit
 
