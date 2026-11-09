@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "profile": "windows-preview5-release",
+  "version": "v1.0.0-preview.5",
+  "sourceRevision": "5b3266759983bb7b497a55f0b12b6a5fca3363e6",
+  "builder": {
+    "path": "tools/build_windows_preview5_release.ps1",
+    "sha256": "834286361cc2e6f7c6c9a7f28a9b2fc784ec4eac4b736a564a779f51b4eac0be",
+    "gitBlob": "bb681c7ab719c52262b19fd028d6d44661f8df54",
+    "reactivationAncestor": "126ae399135234070198f2acf14b52abba00323f",
+    "correctionAncestor": "046dcb1ffe99437d612ebe9e4a184ea4d96a4465"
+  },
+  "dirtyInputs": [],
+  "environmentAuthority": "docs/process/windows-release-environment-constraints.md",
+  "environment": {
+    "checkoutPath": "C:\\Project\\Passport\\r198",
+    "shell": "C:\\Users\\lxnic\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+    "shellVersion": "7.6.5",
+    "windowsVersion": "10.0.26200.0",
+    "architecture": "AMD64",
+    "flutterVersion": "3.44.6",
+    "dartVersion": "Dart SDK version: 3.12.2 (stable) (Tue Jun 9 01:11:39 2026 -0700) on \"windows_x64\"",
+    "rustVersion": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+    "cmakeVersion": "cmake version 4.0.0",
+    "isolatedBuildDirectory": "build-windows-preview5-release",
+    "debugTreePrerequisite": "validated"
+  },
+  "staticGates": {
+    "dartLocalDeletion": true,
+    "nativeLocalDeletion": true
+  },
+  "capabilityManifest": {
+    "protocolVersion": 9,
+    "newVaultReleaseEnabled": true,
+    "exactGraph": true
+  },
+  "runtimeProbe": {
+    "argument": "--passport-preview4-release-evidence-probe",
+    "exitCode": 0,
+    "capabilityHandshakeValid": true,
+    "localDeletionIsEnabled": true
+  },
+  "discoveryCorrectionEvidence": {
+    "classifierSourcePath": "apps/passport_app/windows/runner/v2_new_vault_discovery_channel.cpp",
+    "sourceMatchesWorktree": true,
+    "canonicalSourceOccurrences": 1,
+    "legacySourceOccurrences": 0,
+    "releaseExeCanonicalUtf16Present": true,
+    "globalLegacyExeAbsenceClaimed": false,
+    "dedicatedNativeTest": "passed",
+    "productionRuntimeAcceptance": "pending-integration-audit",
+    "acknowledgementHelpersTestOnly": true
+  },
+  "validation": {
+    "flutterTests": "passed",
+    "flutterAnalyze": "passed",
+    "nativeCTestDebug": "passed",
+    "discoveryNativeTest": "passed",
+    "windowsReleaseBuild": "passed",
+    "forbiddenMaterial": "none"
+  },
+  "application": {
+    "path": "passport\\passport_app.exe",
+    "sha256": "b7e955de984dde3c84fb9c91af14ced2a0c00ab374cd0afe541a7cccb0fe8067"
+  },
+  "packageRoot": "C:\\Project\\Passport\\r198\\artifacts\\windows-preview5-release\\package",
+  "packageInventorySha256": "9261f5ad82625e334c3e541390986c9943a0d6f74c2bd80ad043a964cca09df3",
+  "packagedArtifacts": [
+    {
+      "path": "docs\\windows-google-oauth-credential-setup-zh-TW.md",
+      "length": 1398,
+      "sha256": "ec7bf5d522dc13335a850aa4f9ad5668a26e0f9a530d9eb73a2d96454f3bcd92"
+    },
+    {
+      "path": "passport\\data\\app.so",
+      "length": 6734736,
+      "sha256": "e0cd51feec2168a1aa937cf5985410d32ce737e52a5549362153a6726693fc4e"
+    },
+    {
+      "path": "passport\\data\\flutter_assets\\AssetManifest.bin",
+      "length": 117,
+      "sha256": "00af55ad3d6f21898fe77e0ff092d1a1cda52c941b6860e9928d45c8af8c095d"
+    },
+    {
+      "path": "passport\\data\\flutter_assets\\FontManifest.json",
+      "length": 208,
+      "sha256": "cd7e03645bc44b2dd47b7cb626f51c4ecbf55a197ab77241628b47ac165fbe21"
+    },
+    {
+      "path": "passport\\data\\flutter_assets\\fonts\\MaterialIcons-Regular.otf",
+      "length": 1645184,
+      "sha256": "d9865b671a09d683d13a863089d8825e0f61a37696ce5d7d448bc8023aa62453"
+    },
+    {
+      "path": "passport\\data\\flutter_assets\\NativeAssetsManifest.json",
+      "length": 45,
+      "sha256": "9548a31e4a048135c1d94f919328bfb62ae2c7bb3cab96557c7941daa97776cb"
+    },
+    {
+      "path": "passport\\data\\flutter_assets\\NOTICES.Z",
+      "length": 108685,
+      "sha256": "3cc1006deddf27f28535531edd641b7ff6af72057bbfdc28cc3f3da6bca9ceb7"
+    },
+    {
+      "path": "passport\\data\\flutter_assets\\packages\\cupertino_icons\\assets\\CupertinoIcons.ttf",
+      "length": 257628,
+      "sha256": "67c44fe9183b002e79dde7f6977e2988661c9a3e4a3c5fce968787efdbed823c"
+    },
+    {
+      "path": "passport\\data\\flutter_assets\\shaders\\ink_sparkle.frag",
+      "length": 21856,
+      "sha256": "1fe8436a743884cb65078fe8c7b38e18f5365f2a2961270916f426fd13c604af"
+    },
+    {
+      "path": "passport\\data\\flutter_assets\\shaders\\stretch_effect.frag",
+      "length": 17624,
+      "sha256": "62a899ff4e168ac6ca888ce7c2f40e5d3fbf8ca20a1c3ded781a116a6d7907e2"
+    },
+    {
+      "path": "passport\\data\\icudtl.dat",
+      "length": 862304,
+      "sha256": "998367809a821d595928089c197b3f7959f0420f81f79d4d0daee53378492ed5"
+    },
+    {
+      "path": "passport\\flutter_windows.dll",
+      "length": 21284864,
+      "sha256": "a5c880a4218a04cfb3e58b103160334658122c5e43d3b818b3d9af5ab3e1fc0e"
+    },
+    {
+      "path": "passport\\passport_app.exe",
+      "length": 998400,
+      "sha256": "b7e955de984dde3c84fb9c91af14ced2a0c00ab374cd0afe541a7cccb0fe8067"
+    },
+    {
+      "path": "passport\\passport_ffi.dll",
+      "length": 1935872,
+      "sha256": "7585e0be9262869ad89dfab39b6c3bf7fcffd28fe9c1c1cc358bf6f600de3076"
+    },
+    {
+      "path": "passport\\url_launcher_windows_plugin.dll",
+      "length": 98304,
+      "sha256": "b5ff06d98d4cb6c2aef6aae99f54cc70721aa30e46b85a9ca16e2564ec70f10f"
+    },
+    {
+      "path": "Start-Passport.cmd",
+      "length": 1178,
+      "sha256": "c2e314bd6f5fbf800e88efa5e6bc8f693a0f707f70ee52a10c622674ee489a05"
+    }
+  ],
+  "archive": {
+    "path": "Passport-v1.0.0-preview.5-windows-x64-unsigned.zip",
+    "length": 14174037,
+    "sha256": "af93c2e5b8045ad346c377ec25af1836a51e9a587c4385295bef7fa20b542ffd",
+    "checksumPath": "Passport-v1.0.0-preview.5-windows-x64-unsigned.zip.sha256",
+    "checksumSha256": "c0fda6389f395077451fcb6440c2e1f28a838047e5a8e6e5660ae33483d0f608"
+  },
+  "installationGuide": {
+    "templatePath": "docs\\releases\\v1.0.0-preview.5-installation-guide-zh-TW.template.md",
+    "templateSha256": "93aac18de930a82969d97032b7c16f3593be78bf0b45bcc5a631052fee67c539",
+    "generatedPath": "Passport-v1.0.0-preview.5-installation-guide-zh-TW.md",
+    "generatedSha256": "7907d9efe26a3a6ce6804644f644402d1c66de1623d3910742b9182d0d36514a",
+    "checksumTokenOccurrences": 2
+  }
+}
+
