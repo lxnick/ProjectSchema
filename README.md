@@ -9,7 +9,7 @@ ProjectSchema 是專案治理規範中心，用來保存跨專案共用的目錄
 目前通用規則檔固定放置於本目錄：
 
 ```text
-ProjectSchema-v0.2.md
+ProjectSchema-v0.3.0.md
 ```
 
 所有其他專案進行 intake、audit、整理與整改時，應以此檔案作為通用規則來源，避免誤用 `C:\Project` 根目錄或其他專案中的暫存版本。
@@ -66,8 +66,8 @@ ProjectSchema 不保存：
 ```text
 ProjectSchema/
 |-- README.md
+|-- ProjectSchema-v0.3.0.md
 |-- ProjectSchema-v0.2.md
-|-- ProjectSchema-vMAJOR.MINOR.PATCH.md (未來正式版本使用)
 |-- ProjectSchema-v0.1.md
 |-- ProjectSchema-v0.0.md
 |-- PROJECT-LIST.md
@@ -81,8 +81,8 @@ ProjectSchema/
 
 | 路徑 | 用途 |
 |---|---|
-| `ProjectSchema-v0.2.md` | 目前治理規範與整改規則。 |
-| `ProjectSchema-vMAJOR.MINOR.PATCH.md` | 未來完整三段式版本；patch 只允許不改變專案義務或合規判定的修正。 |
+| `ProjectSchema-v0.3.0.md` | 目前治理規範；新增 Firmware Product Workspace 與 Vendor Resources 規則。 |
+| `ProjectSchema-v0.2.md` | 歷史發布版，供仍採用 v0.2 的專案追溯。 |
 | `ProjectSchema-v0.1.md` | 歷史發布版，供仍採用 v0.1 的專案追溯。 |
 | `ProjectSchema-v0.0.md` | 歷史發布版，供仍採用 v0.0 的專案追溯。 |
 | `PROJECT-LIST.md` | 採用 ProjectSchema 的專案登記與驗證狀態。 |
@@ -114,7 +114,7 @@ ProjectSchema 採用版本管理。
 每個專案應於自己的 `README.md` 中明確標示：
 
 ```text
-Project Schema : v0.2
+Project Schema : v0.3
 ```
 
 ProjectSchema 的規範定義於：
@@ -123,7 +123,7 @@ ProjectSchema 的規範定義於：
 ProjectSchema-vMAJOR.MINOR.PATCH.md
 ```
 
-既有 `ProjectSchema-v0.0.md`、`ProjectSchema-v0.1.md`、`ProjectSchema-v0.2.md` 為歷史兩段式檔名。不同 `MAJOR.MINOR` 系列間的規範可能不同，專案可依需求逐步升級；同系列 `PATCH` 不改變採用義務。
+既有 `ProjectSchema-v0.0.md`、`ProjectSchema-v0.1.md`、`ProjectSchema-v0.2.md` 為歷史兩段式檔名；自 `ProjectSchema-v0.3.0.md` 起使用完整三段式檔名。不同 `MAJOR.MINOR` 系列間的規範可能不同，專案可依需求逐步升級；同系列 `PATCH` 不改變採用義務。
 
 ## Project Audit
 

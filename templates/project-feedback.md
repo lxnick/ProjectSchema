@@ -3,7 +3,8 @@
 ## 基本資訊
 
 - Project ID:
-- 專案路徑:
+- Product Root:
+- Repository Root:
 - 回饋日期:
 - ProjectSchema 版本:
 - 回饋來源:

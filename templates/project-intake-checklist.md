@@ -1,13 +1,23 @@
 # Project Intake Checklist
 
-此清單用於正式 audit 或整改前，確認專案根目錄、來源資料與 Git 邊界。未完成 intake 前，不應移動、刪除或重新分類專案檔案。
+此清單用於正式 audit 或整改前，確認 Product Root、repository root、來源資料與 Git 邊界。未完成 intake 前，不應移動、刪除或重新分類專案檔案。
 
 ## P0 Root Confirmation
 
-- [ ] 已確認絕對專案根路徑。
+- [ ] 已分別確認絕對 `product-root` 與 `firmware-repository-root`；若兩者相同也已記錄。
 - [ ] 已確認該路徑不是空目錄、錯誤 workspace、暫存目錄或同名替身。
-- [ ] 已記錄目前 git repository 狀態。
+- [ ] 已記錄 Firmware Git repository 狀態，並確認 Product Root 是否另有版本控制。
 - [ ] 已確認是否存在遠端 repository。
+
+## Vendor Resources
+
+- [ ] 已盤點日常使用的 SoC SDK、燒錄／偵錯工具、IC／模組 datasheet、reference manual 與 application note。
+- [ ] `vendor-resources/` 位於 Firmware Git repository 外；沒有透過 tracked payload、junction 或個人絕對路徑混入 Git。
+- [ ] Firmware repository 已建立 dependency manifest，記錄資源 ID、版本、SHA-256、用途與邏輯相對位置。
+- [ ] 原始 ZIP、7z、installer 與 historical package 已規劃移至備存媒體，Product Root 只保留日常工作集。
+- [ ] 原始包移除工作區副本前，已在備存目的端重新驗證 SHA-256。
+- [ ] 備存索引至少記錄原始檔名、SHA-256、備存媒體識別與相對路徑。
+- [ ] 本機與 CI 透過 `VENDOR_RESOURCES_ROOT` 或等效設定定位資源，不依賴提交至 Git 的個人絕對路徑。
 
 ## Source Evidence
 
@@ -23,6 +33,7 @@
 - [ ] 已建立或規劃 `PROJECT-FILE.md`。
 - [ ] 已索引常用規格、datasheet、manual、開發板文件與工具說明。
 - [ ] 已索引重要封存包、artifact index 或外部 artifact 保存入口。
+- [ ] 已索引常用 Vendor Resources 與原始包備存入口。
 - [ ] `PROJECT-FILE.md` 使用專案內相對連結。
 - [ ] 文件搬移、改名、移出 Git 或改由 artifact 管理後，已同步更新 `PROJECT-FILE.md`。
 
@@ -50,4 +61,5 @@
 - 檔案含客戶、供應商或機密資料，但尚未判斷可否進 Git。
 - 壓縮包與展開目錄無法判斷何者為 canonical。
 - 常用文件或工具入口已歸檔但無法建立有效相對連結。
+- 備存目的端 checksum 尚未驗證，或原始包無法由索引定位取回。
 - 同名或相似專案目錄超過一個。
