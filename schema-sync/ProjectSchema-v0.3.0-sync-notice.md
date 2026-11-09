@@ -37,7 +37,7 @@ Firmware 專案需要在日常工作區快速取用 SoC SDK、燒錄／偵錯工
 |---|---|---|---|
 | `ble_6axis_imu` | v0.0 | needs-review | 確認 BLE／IMU Vendor SDK、模組文件、工具與 datasheet 的 Product Root 工作集及備存位置。 |
 | `gamepad_32f247` | v0.0 | needs-review | 對照既有 `local-artifacts/`、Vendor downloads、tool packages 與 Firmware repository，決定是否遷移為同層 Vendor Resources。 |
-| `POC_Inductance_KB` | v0.1 | pilot | 依 [POC_Inductance_KB Pilot Runbook](ProjectSchema-v0.3.0-POC_Inductance_KB-pilot.md) 驗證 Product Root 內部結構、Firmware Git 邊界、Vendor Resources 與裝置復原。 |
+| `POC_Inductance_KB` | v0.1 | needs-review | 依通用 [Firmware Product Workspace Migration Template](../templates/firmware-product-workspace-migration.md)，驗證 Product Root 內部結構、Firmware Git 邊界、Vendor Resources 與裝置復原。 |
 | `amebapro2_fw` | v0.2 | needs-review | 在首次 intake 中確認 Product Root、WSL Firmware repository、AmebaPro2 SDK／工具工作集、GitHub 與 CI 定位方式。 |
 
 `C:\Project\Airoha-Workspace` 已在自身文件引用 ProjectSchema v0.0，但尚未正式登記於 `PROJECT-LIST.md`，因此不列入上述同步狀態。應先確認 Project ID、Owner、Product Root 與 repository root，再另行登記與驗證。
