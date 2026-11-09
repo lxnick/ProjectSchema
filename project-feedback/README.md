@@ -11,6 +11,12 @@ Feedback 是規範演進的來源，不是專案備份區。若回饋需要提�
 3. 被接受的回饋應進入 ProjectSchema 條文或下一版草案。
 4. 每次 ProjectSchema 改版都應回查 `PROJECT-LIST.md` 的專案相容性。
 
+## 執行問題回饋流程
+
+專案使用 ProjectSchema 通用範本時，若遇到規則不清、分類衝突、無法安全完成或完成標準不合理，應先停止具有風險的操作，並在 `project-feedback/<project-id>/` 建立 feedback。完整操作 log 與 artifact 留在原專案；ProjectSchema 只保存可泛化問題、精簡證據、治理決策、暫行處置及版本影響。
+
+新 feedback 以 `proposed` 登錄。ProjectSchema review 後應回覆決策狀態、專案可採用的暫行處置、是否需要修改範本或升版，以及受影響專案的同步方式。專案再將該回覆記錄回自己的 migration result。
+
 ## 已登錄回饋
 
 | Project ID | 回饋主題 | 決策狀態 | 納入版本 |

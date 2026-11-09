@@ -119,6 +119,8 @@ C:\Project\<lower-kebab-name>\
 - 實體裝置、燒錄器或已知可用 firmware baseline 無法取得。
 - Owner 尚未核准刪除、remote rename 或其他不可逆步驟。
 
+若停止原因涉及 ProjectSchema 規則不清、通用範本無法套用、分類衝突或完成標準不合理，專案不得自行創造互不相容的新規則；應依第 11 節提交 Project feedback，等待治理回覆後再繼續。
+
 ## 10. 完成條件
 
 - Product Root 路徑及 canonical／legacy／transition 狀態已記錄。
@@ -134,7 +136,7 @@ C:\Project\<lower-kebab-name>\
 
 ## 11. 回饋 ProjectSchema
 
-專案應在自己的治理空間產生 migration result，回饋：
+專案應在自己的治理空間保存完整 migration result，包括：
 
 - 最終目錄樹與實際 Git boundary。
 - Build、flash、device test 與 dependency restore 證據。
@@ -142,4 +144,27 @@ C:\Project\<lower-kebab-name>\
 - 命名、權限、工具、CI、備存與文件分類例外。
 - 建議 ProjectSchema 保留、修改或取消的規則。
 
-ProjectSchema 根據多個專案的回饋決定是否升版，不保存單一專案的執行工作單或完整實作結果。
+若執行中發現可能影響其他專案的問題，應另外提交精簡 feedback 至：
+
+```text
+ProjectSchema/project-feedback/<project-id>/<YYYY-MM-DD>-<topic>.md
+```
+
+Feedback 使用 `templates/project-feedback.md`，至少說明：
+
+1. 發生問題的 migration phase 與適用規則。
+2. 預期行為與實際結果。
+3. 是否已停止操作，以及繼續執行的風險。
+4. 已完成的安全檢查與可回復狀態。
+5. 必要的精簡證據或專案內證據路徑，不複製 artifact payload。
+6. 希望 ProjectSchema 回覆的決策問題。
+7. 建議的通用修訂；若尚無建議可明確寫 `needs-governance-decision`。
+
+新 feedback 初始狀態為 `proposed`。ProjectSchema review 後必須回覆：
+
+- 決策狀態：`accepted`、`rejected`、`superseded`，或維持 `proposed` 並列出缺少證據。
+- 專案可立即採用的暫行處置。
+- 是否需要更新通用範本、發布 PATCH／MINOR／MAJOR，或只修正治理紀錄。
+- 受影響專案與後續同步要求。
+
+專案收到治理回覆後，應在自己的 migration result 記錄 feedback 路徑、決策與實際採取措施。ProjectSchema 根據多個專案的回饋決定是否升版，不保存單一專案的完整工作單、操作 log 或 artifact 本體。
