@@ -26,6 +26,7 @@ Feedback 是規範演進的來源，不是專案備份區。若回饋需要提�
 | `ble_6axis_imu` | 文件分類應依責任契約，不依模糊目錄名稱。 | accepted | v0.1 |
 | `POC_Inductance_KB` | 取代前 intake 觀察：整改前必須先做 project intake、root confirmation 與 source evidence 分流。 | accepted；專案驗證仍為 partial | v0.1 |
 | `POC_Inductance_KB` | OM6627 廠商資料整理回饋：新增 `PROJECT-FILE.md` 作為常用檔案索引。 | accepted | v0.2 |
+| `POC_Inductance_KB` | v1.0 遷移回饋：文件 ID 檔名視為識別字、Vendor Resources 既有路徑契約、歷史紀錄不回溯、外部路徑綁定狀態盤點、build 驗證環境紀錄。 | proposed；建議以 PATCH 釐清 | v1.0.1（建議） |
 | cross-project firmware governance | Product Root／Firmware repository 分層、Git 外 Vendor Resources、原始包備存與 CI 定位。 | accepted；待各專案驗證 | v0.3.0 |
 | cross-project firmware governance | Product Root lower-kebab 路徑、固定一級入口與通用 migration template。 | accepted（部分）；GitHub repository 命名僅保留為範本建議 | v1.0.0 |
 | cross-project governance | 資料夾與檔案命名規則：一級目錄依內容分類、序號跨專案固定（`NN-lower-kebab`，新增 `08-software`）、lower-kebab 檔名、Project ID 轉目錄名稱。 | accepted；新增 `08-software`、`09-design` | v1.0.0 |
