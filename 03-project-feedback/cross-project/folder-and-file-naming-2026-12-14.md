@@ -31,6 +31,12 @@ AmebaPro2 Product Root 採用 `NN-lower-kebab` 一級目錄與 lower-kebab 檔�
 
 本提案與 [product-root-path-and-layout-2026-11-09.md](product-root-path-and-layout-2026-11-09.md) 互補：該提案定義 Firmware Product Root 的路徑與固定一級入口，本提案定義命名方式，並明確一級目錄的意義是內容分類（Project Owner 2026-12-14 確認），不是生命週期階段。
 
+### 08-software（Project Owner 2026-12-14 確定配號）
+
+v0.3.0 只定義 `01` 至 `07`。專案自行開發的 PC／host／mobile 軟體統一放在 `08-software/`，每個應用程式一個子目錄，例如 `08-software/pc-logger/`。build output、installer 與 release package 不放在這裡；廠商工具放 `04-vendor-resources/`。軟體若是獨立且不在本機路徑下的 Git repository，比照 `05-firmware/` 放入口指引。
+
+已知遷移對象：BLE-6axis-Imu 的 `pc-logger/`（目前在專案根目錄）。
+
 ProjectSchema 自身是治理中心，一級目錄依治理流程編號（`01-releases` 至 `06-schema-sync`），屬於 ProjectSchema 的特例，不作為一般專案的分類範本。
 
 ## Interim handling
@@ -44,7 +50,8 @@ ProjectSchema 自身是治理中心，一級目錄依治理流程編號（`01-re
 在提升為正式規範前，至少應由以下專案驗證：
 
 - 一個 Firmware Product Root（例如 AmebaPro2）：確認 `01` 至 `07` 內容分類足以涵蓋實際資料，沒有無處可放的檔案。
-- 非 Firmware 專案需要的額外分類（例如 software、documentation）應如何配號，由第一個導入的非 Firmware 專案提出。
+- 一個有自行開發軟體的專案（例如 BLE-6axis-Imu 的 `pc-logger/` 遷入 `08-software/pc-logger/`）：確認 `08-software/` 的收納與排除邊界可行，並驗證 agent skill、腳本與文件中的路徑引用都已更新。
+- 其他尚未配號的分類（例如 documentation）由第一個需要的專案提出。
 - 一個非 Firmware 專案：確認同一套命名方式在不同類型專案可用，或需要不同的一級目錄清單。
 - 一次既有專案改名：確認外部引用盤點、Git rename 追蹤與回復程序可行。
 

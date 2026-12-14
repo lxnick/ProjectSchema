@@ -123,8 +123,18 @@ ProjectSchema/
 | `05-firmware/` | Firmware Git repository | firmware repository 本體，或 repository 不在本機路徑時的入口指引。 |
 | `06-verification/` | 驗證與品質證據 | test plan、test case、report、acceptance、evidence。 |
 | `07-releases/` | 正式版本入口 | release note、manifest、checksum、artifact locator。 |
+| `08-software/` | 專案自行開發的 PC／host／mobile 軟體 | 每個應用程式一個子目錄 `08-software/<app-name>/`，內含 source、tests、build script 與該軟體文件。 |
 
-非 Firmware 專案（例如純軟體專案）需要的分類，例如 software 或 documentation，尚待專案提出回饋後統一配號。不得各自挪用既有序號表示不同分類。
+`01` 至 `07` 由 v0.3.0 正式定義；`08-software/` 由 Project Owner 於 2026-12-14 確定配號，在納入下一版正式規範前屬於命名提案的一部分。
+
+`08-software/` 規則：
+
+- 收納專案自行開發、搭配產品使用的軟體，例如 PC logger、量產或測試工具、上位機 UI、mobile app。
+- 每個應用程式一個子目錄，以應用程式名稱命名，例如 `08-software/pc-logger/`；子目錄內部結構依該軟體的語言或工具生態慣例。
+- 不收納 build output、`dist/`、installer 或 release package（依 artifact 規則存放，正式版本由 `07-releases/` 記錄位置）；不收納廠商提供的工具（放 `04-vendor-resources/`）。
+- 軟體若是獨立 Git repository 且不在本機路徑下，比照 `05-firmware/` 放入口指引。
+
+其他尚未配號的分類（例如 documentation）待專案提出回饋後統一配號，不得各自挪用既有序號表示不同分類。
 
 共通要求：
 
