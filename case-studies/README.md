@@ -11,4 +11,3 @@ Case study 可包含 audit 報告、整改計畫、決策紀錄、工作日誌�
 | Project ID | 說明 |
 |---|---|
 | `gamepad-32f247` | Gamepad 32F247 / AT2526 專案整改與模範化組織重構案例。 |
-| `passport` | Passport 專案 AI 開發效能（Codex token 消耗）與進度失控分析、復原計畫。 |
