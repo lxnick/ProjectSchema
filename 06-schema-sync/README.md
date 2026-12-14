@@ -11,4 +11,6 @@
 | `v0.2-sync-notice.md` | 2026-09-17 |
 | `v0.1-sync-notice.md` | 2026-09-14 |
 
+PATCH 版本（例如 `v1.0.1`）不建立同步通知；修訂摘要見 `01-releases/` 版本檔的版本摘要。
+
 各專案的同步狀態登記於根目錄 `PROJECT-LIST.md`。

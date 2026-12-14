@@ -4,7 +4,8 @@
 
 | 檔案 | 狀態 |
 |---|---|
-| `ProjectSchema-v1.0.0.md` | 目前版本（MAJOR）；所有專案改用 `01`–`09` 序號內容分類目錄與命名規則。 |
+| `ProjectSchema-v1.0.1.md` | 目前版本（PATCH）；釐清識別字型檔名、`04-vendor-resources/toolchains/`、歷史紀錄與遷移盤點範圍。 |
+| `ProjectSchema-v1.0.0.md` | 歷史發布版（MAJOR）；所有專案改用 `01`–`09` 序號內容分類目錄與命名規則。 |
 | `ProjectSchema-v0.3.0.md` | 歷史發布版；Firmware Product Workspace 與 Vendor Resources 規則。 |
 | `ProjectSchema-v0.2.md` | 歷史發布版（等同 `v0.2.0`）。 |
 | `ProjectSchema-v0.1.md` | 歷史發布版（等同 `v0.1.0`）。 |

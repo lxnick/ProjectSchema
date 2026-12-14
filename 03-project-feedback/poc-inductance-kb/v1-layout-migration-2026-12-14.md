@@ -90,10 +90,17 @@ Firmware build 依賴 Git Bash 提供的 `sh`、`cat`。在未載入這些工具
 
 ## 決策狀態
 
-- 狀態: proposed
-- 決策人:
-- 決策日期:
-- 對應 ProjectSchema 版本: v1.0.0
+- 狀態: accepted
+- 決策人: Nick（Project Owner）
+- 決策日期: 2026-12-14
+- 對應 ProjectSchema 版本: 回饋基於 v1.0.0；納入 v1.0.1（PATCH）
 - 暫行處置: 依上方 F1–F5 暫行處置執行；其他專案遷移時可比照，並在各自 migration record 註明。
 - 受影響專案: `ble_6axis_imu`、`gamepad_32f247`、`amebapro2_fw`、`POC_Inductance_KB`
-- 後續同步要求: 若以 PATCH 發布，不需重新驗證；POC 的暫行處置已符合建議修訂。
+- 後續同步要求: PATCH 發布，不需重新驗證；POC 的暫行處置已符合 v1.0.1。
+
+## 治理回覆（2026-12-14）
+
+1. 五點全部接受，以 PATCH `v1.0.1` 發布；不新增專案義務，不將任何專案標記為 `needs-review`。
+2. 跨 vendor 工具正式配置為 `04-vendor-resources/toolchains/<tool>-<version>/`。只服務單一 SoC 的工具仍放 `soc/<vendor>/<soc>/tools/`。
+3. `soc/`、`ic/`、`modules/`、`toolchains/` 分層維持為新建工作集的建議；既有路徑契約可保留原子目錄名稱（POC 的 `04-vendor-resources/SDK/`、`Toolchain/` 符合）。
+4. `02-templates/project-layout-migration.md` 已同步更新 `Referenced by` 盤點範圍、識別字型檔名、歷史紀錄與 build 紀錄要求。

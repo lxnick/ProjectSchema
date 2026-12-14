@@ -9,7 +9,7 @@ ProjectSchema 是專案治理規範中心，用來保存跨專案共用的目錄
 目前通用規則檔固定放置於：
 
 ```text
-01-releases/ProjectSchema-v1.0.0.md
+01-releases/ProjectSchema-v1.0.1.md
 ```
 
 所有其他專案進行 intake、audit、整理與整改時，應以此檔案作為通用規則來源，避免誤用 `C:\Project` 根目錄或其他專案中的暫存版本。
@@ -87,7 +87,7 @@ ProjectSchema/
 | 路徑 | 用途 |
 |---|---|
 | `PROJECT-LIST.md` | 採用 ProjectSchema 的專案登記與驗證狀態。 |
-| `01-releases/` | 正式發布的治理規範。`ProjectSchema-v1.0.0.md` 為目前版本；`v0.3.0`、`v0.2`、`v0.1`、`v0.0` 為歷史發布版，供仍採用該系列的專案追溯。已發布檔案不得覆寫。 |
+| `01-releases/` | 正式發布的治理規範。`ProjectSchema-v1.0.1.md` 為目前版本；`v1.0.0`、`v0.3.0`、`v0.2`、`v0.1`、`v0.0` 為歷史發布版，供仍採用該系列的專案追溯。已發布檔案不得覆寫。 |
 | `02-templates/` | 可複用的 intake、feedback、`PROJECT-FILE.md`、Vendor Resources 與 migration 範本。 |
 | `03-project-feedback/` | 從各專案整改、導入或事故中回收的規範修訂建議；跨專案提案放在 `cross-project/`。 |
 | `04-case-studies/` | 只保存治理案例、audit、整改計畫與決策紀錄；不得放入專案 artifact。 |
@@ -96,9 +96,9 @@ ProjectSchema/
 
 ## 專案目錄與命名規則
 
-自 v1.0.0 起，所有專案的一級目錄與命名規則為正式規範，以規範本文為準：
+自 v1.0.0 起，所有專案的一級目錄與命名規則為正式規範，以目前版本本文為準：
 
-- 一級目錄：[`ProjectSchema-v1.0.0.md`](01-releases/ProjectSchema-v1.0.0.md) 第 10 節「Project Layout：序號內容分類目錄」。
+- 一級目錄：[`ProjectSchema-v1.0.1.md`](01-releases/ProjectSchema-v1.0.1.md) 第 10 節「Project Layout：序號內容分類目錄」。
 - 命名規則：同檔第 4.5 節。
 - 既有專案遷移：同檔第 10.3 節與 [`02-templates/project-layout-migration.md`](02-templates/project-layout-migration.md)。
 
@@ -116,7 +116,7 @@ ProjectSchema/
 | `08-software/` | 專案自行開發的軟體，每個應用程式一個 `<app-name>/` |
 | `09-design/` | 技術設計：architecture、FSM、protocol、engineering notes |
 
-ProjectSchema 本身遵循 v1.0.0 第 4.5 節的命名規則；一級目錄依治理流程編號，是治理中心的特例。
+ProjectSchema 本身遵循第 4.5 節的命名規則；一級目錄依治理流程編號，是治理中心的特例。
 
 ## 修訂循環
 

@@ -1,6 +1,6 @@
 # Project Layout Migration Template
 
-本範本供既有專案依 ProjectSchema v1.0.0 第 10 節，遷移至序號內容分類目錄（Project Layout）。它只定義通用步驟、證據與驗收條件；每個專案必須在自己的 `01-management/` 產生 project-specific migration plan、path map、決策與執行紀錄。
+本範本供既有專案依 ProjectSchema v1.0.1 第 10 節，遷移至序號內容分類目錄（Project Layout）。它只定義通用步驟、證據與驗收條件；每個專案必須在自己的 `01-management/` 產生 project-specific migration plan、path map、決策與執行紀錄。
 
 v0.3.0 的 Firmware Product Workspace Migration Template 已併入本範本。
 
@@ -78,7 +78,15 @@ Root 只允許序號目錄、入口檔（`README.md`、`PROJECT-FILE.md`、`CLAU
 |---|---|---|---|---|---|---|---|
 |  |  |  | tracked / ignored / outside Git |  |  |  |  |
 
-`Referenced by` 至少檢查：build script、CI、`README.md`、`PROJECT-FILE.md`、Markdown 連結、`AGENTS.md`、`CLAUDE.md`、`.agents/skills/`、`.claude/skills/`、IDE project file、批次檔與捷徑。
+`Referenced by` 至少檢查：
+
+- Repository 內：build script、CI、`README.md`、`PROJECT-FILE.md`、Markdown 連結、`AGENTS.md`、`CLAUDE.md`、`.agents/skills/`、`.claude/skills/`、IDE project file、批次檔、dependency manifest。
+- Repository 外、依路徑綁定的狀態：agent session 工作目錄與依專案路徑保存的 agent 記憶、IDE workspace、捷徑、排程工作。
+- 其他 repository：在專案上一層（例如 `C:\Project`）搜尋本專案路徑，找出以絕對或相對路徑引用本專案的檔案。
+
+檔名不變更的情況：以文件 ID 或 task ID 命名、且被程式註解、script、commit 或 agent 指示以名稱引用的文件，以及 agent 或協作者約定的通道檔名，屬於識別字型檔名，搬移時保留原檔名（規範第 4.5 節）。
+
+歷史紀錄（archival log、intake inventory、舊版 migration record、handoff 過去條目）維持原路徑寫法，不回溯修改；Markdown 連結則依 path map 重算。
 
 同時保存：
 
@@ -95,7 +103,9 @@ Root 只允許序號目錄、入口檔（`README.md`、`PROJECT-FILE.md`、`CLAU
 4. 原始包移出工作區前，在來源計算 SHA-256，並於備存目的端重新計算及比對。
 5. 備存索引至少記錄原始檔名、SHA-256、穩定媒體識別與相對路徑。
 6. 廠商原始展開內容保持唯讀；專案修改放入 firmware 或軟體 source 的 `third-party/`、patch 或 wrapper。
-7. Firmware repository 以 dependency manifest 記錄 resource ID、版本、checksum、用途與 `VENDOR_RESOURCES_ROOT` 下的邏輯位置。
+7. 新建工作集建議分層 `soc/<vendor>/<soc>/`、`ic/<vendor>/<part-number>/`、`modules/<vendor>/<module-name>/`；不屬於單一 vendor 的通用工具（ARM GNU Toolchain、通用 OpenOCD、PyOCD 等）放 `toolchains/<tool>-<version>/`。
+8. 既有 build 若已以 `VENDOR_RESOURCES_ROOT` 定義路徑契約（例如 `$(VENDOR_RESOURCES_ROOT)/SDK/...`），可保留原子目錄名稱整體移入 `04-vendor-resources/`，讓 `VENDOR_RESOURCES_ROOT` 指向 `04-vendor-resources`；manifest 記錄邏輯路徑。
+9. Firmware repository 以 dependency manifest 記錄 resource ID、版本、checksum、用途與 `VENDOR_RESOURCES_ROOT` 下的邏輯位置。
 
 ## 7. Repository 邊界與 GitHub
 
@@ -113,7 +123,7 @@ Root 只允許序號目錄、入口檔（`README.md`、`PROJECT-FILE.md`、`CLAU
 2. **Skeleton and indexes**：建立需要的序號目錄、各目錄 `README.md`、`PROJECT-FILE.md`、Vendor index，不搬 source。
 3. **Documents**：依 path map 將文件分流至 `01`、`02`、`03`、`06`、`07`、`09`，更新 Markdown 連結。
 4. **Vendor working set**：建立 `04-vendor-resources` 工作集與 ignore 規則，完成原始包目的端 hash 驗證。
-5. **Source roots**：搬移 firmware 至 `05-firmware`、軟體至 `08-software/<app-name>`，更新 build script、CI 與 agent 設定，立即驗證 build。
+5. **Source roots**：搬移 firmware 至 `05-firmware`、軟體至 `08-software/<app-name>`，更新 build script、CI 與 agent 設定，立即驗證 build。Build 紀錄註明執行 shell 與必要工具、每個 target、依賴定位方式（fallback／環境變數）與產出 size。
 6. **Verification**：執行 clean build、最低功能測試（Firmware 專案含實體裝置 flash）、依賴復原及 rollback 驗證。
 
 每一階段獨立 review、驗證與 commit；不得完成所有搬移後才第一次嘗試 build。
@@ -144,7 +154,8 @@ Root 只允許序號目錄、入口檔（`README.md`、`PROJECT-FILE.md`、`CLAU
 - `04-vendor-resources` 工作集可由 `PROJECT-FILE.md` 與 Vendor index 找到。
 - 備存原始包通過目的端 SHA-256 驗證並可依索引取回。
 - Dependency manifest 能在本機解析；既有 CI 也能從核准來源取得依賴。
-- Clean build 與最低功能測試通過；Firmware 專案含實體裝置 flash。
+- Clean build 與最低功能測試通過；Firmware 專案含實體裝置 flash。Build 紀錄包含執行環境。
+- Repository 外依路徑綁定的狀態與其他 repository 的引用已更新或列出待辦。
 - Markdown links、agent 設定路徑、archive locator 與 checksum 抽查通過。
 - Working tree 乾淨，所有變更已有 reviewable commits。
 

@@ -24,6 +24,7 @@
 
 | ProjectSchema 版本 | 發布日期 | 同步通知 | 受影響專案 |
 |---|---|---|---|
+| v1.0.1 | 2026-12-14 | PATCH，無同步通知（見 [01-releases/README.md](01-releases/README.md)） | 無；同屬 v1.0 系列，不需重新驗證 |
 | v1.0.0 | 2026-12-14 | [v1.0.0-sync-notice.md](06-schema-sync/v1.0.0-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB`, `amebapro2_fw`（全部 needs-review；`POC_Inductance_KB` 第一個遷移） |
 | v0.3.0 | 2026-11-09 | [v0.3.0-sync-notice.md](06-schema-sync/v0.3.0-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB`, `amebapro2_fw` |
 | v0.2 | 2026-09-17 | [v0.2-sync-notice.md](06-schema-sync/v0.2-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB` |
