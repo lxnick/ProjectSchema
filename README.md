@@ -65,7 +65,7 @@ ProjectSchema 不保存：
 
 ## 目錄配置
 
-一級目錄依治理生命週期編號：規範 → 導入範本 → 回饋 → 案例 → 草案 → 同步。
+ProjectSchema 是治理中心，其內容本身就是治理流程的產出，因此一級目錄依治理流程編號：規範 → 導入範本 → 回饋 → 案例 → 草案 → 同步。一般專案的一級目錄則依內容分類編號，見下節「命名規則」。
 
 ```text
 ProjectSchema/
@@ -96,12 +96,12 @@ ProjectSchema/
 
 ## 命名規則
 
-ProjectSchema 本身依下列規則命名，並作為其他專案的參考風格（提案見 [folder-and-file-naming-2026-12-14.md](03-project-feedback/cross-project/folder-and-file-naming-2026-12-14.md)；在納入正式版本前，對其他專案只是建議，不構成合規義務）。
+下列規則供其他專案參考遵循；ProjectSchema 本身除一級目錄依治理流程編號外，也依此命名（提案見 [folder-and-file-naming-2026-12-14.md](03-project-feedback/cross-project/folder-and-file-naming-2026-12-14.md)；在納入正式版本前，對其他專案只是建議，不構成合規義務）。
 
 | 對象 | 規則 | 範例 |
 |---|---|---|
-| 一級目錄 | `NN-lower-kebab`，兩位數序號依生命週期排列。 | `01-releases/`、`04-vendor-resources/` |
-| 序號 | 序號代表固定角色：沒有內容的目錄可以不建立，但不得因此重新編號；已退役的序號不得重複使用。 | AmebaPro2 未建立 `02-requirements/`，仍保留 `03-hardware/` |
+| 一級目錄 | `NN-lower-kebab`，依**內容分類**切分，而非依專案生命週期或工作階段。 | `03-hardware/`、`04-vendor-resources/` |
+| 序號 | 同一序號在所有專案代表同一內容分類（見下表），讓使用者在任何專案都能用同一個序號找到同類資料。沒有該類內容的專案不建立該目錄，但不得因此重新編號；已退役的序號不得重複使用。 | AmebaPro2 未建立 `02-requirements/`，仍保留 `03-hardware/` |
 | 二級以下目錄 | `lower-kebab`，不加序號。 | `cross-project/`、`evidence/` |
 | 專案目錄 | 由 Project ID 轉換：全部小寫，`_` 改為 `-`。Project ID 本身不改。 | `POC_Inductance_KB` → `poc-inductance-kb/` |
 | 一般文件 | `lower-kebab.md`。 | `audit-report.md` |
@@ -109,6 +109,22 @@ ProjectSchema 本身依下列規則命名，並作為其他專案的參考風格
 | 依時間排序的證據目錄 | `YYYY-MM-DD-<topic>/`，日期放在開頭，方便按時間排序。 | `2026-11-10-v1-hub8735/` |
 | 根目錄入口檔 | 全大寫 kebab，限少數固定入口。 | `README.md`、`PROJECT-LIST.md`、`PROJECT-FILE.md`、`CLAUDE.md`、`AGENTS.md` |
 | 識別字型檔名 | 版本檔、廠商原始檔名或工具要求的檔名保留原樣，不套用 lower-kebab。 | `ProjectSchema-v0.3.0.md`、vendor SDK zip、`Cargo.toml` |
+
+### 一般專案的一級分類
+
+以下分類為 `01-releases/ProjectSchema-v0.3.0.md` Firmware Product Workspace 定義的一級目錄，AmebaPro2 Product Root 為實作範例；各分類的詳細收納與排除內容見 [`02-templates/firmware-product-workspace-migration.md`](02-templates/firmware-product-workspace-migration.md)。分類回答的是「這份資料是什麼」，不是「現在做到哪個階段」；例如 intake 或 audit 不論在哪個階段產生，都放 `01-management/`。
+
+| 序號目錄 | 內容分類 | 收納內容 |
+|---|---|---|
+| `01-management/` | 專案管理與決策 | intake、audit、meeting、schedule、decision、handover。 |
+| `02-requirements/` | 需求與規格 | customer source、canonical requirements、interface／compliance requirements。 |
+| `03-hardware/` | 專案硬體真相 | schematic、PCB source、pin definition、接線、manufacturing note。 |
+| `04-vendor-resources/` | Git 外日常 Vendor 工作集 | 展開 SDK、常用工具、datasheet、manual、EVB／module 文件與索引。 |
+| `05-firmware/` | Firmware Git repository | firmware repository 本體，或 repository 不在本機路徑時的入口指引。 |
+| `06-verification/` | 驗證與品質證據 | test plan、test case、report、acceptance、evidence。 |
+| `07-releases/` | 正式版本入口 | release note、manifest、checksum、artifact locator。 |
+
+非 Firmware 專案（例如純軟體專案）需要的分類，例如 software 或 documentation，尚待專案提出回饋後統一配號。不得各自挪用既有序號表示不同分類。
 
 共通要求：
 

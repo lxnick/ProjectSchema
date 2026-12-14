@@ -28,4 +28,4 @@ Feedback 是規範演進的來源，不是專案備份區。若回饋需要提�
 | `POC_Inductance_KB` | OM6627 廠商資料整理回饋：新增 `PROJECT-FILE.md` 作為常用檔案索引。 | accepted | v0.2 |
 | cross-project firmware governance | Product Root／Firmware repository 分層、Git 外 Vendor Resources、原始包備存與 CI 定位。 | accepted；待各專案驗證 | v0.3.0 |
 | cross-project firmware governance | Product Root lower-kebab 路徑、固定生命週期入口與通用 migration template。 | proposed；待 Firmware 專案實作驗證 | future MINOR |
-| cross-project governance | 資料夾與檔案命名規則：`NN-lower-kebab` 一級目錄、lower-kebab 檔名、Project ID 轉目錄名稱。 | proposed；ProjectSchema 自身已採用，待其他專案驗證 | future MINOR |
+| cross-project governance | 資料夾與檔案命名規則：一級目錄依內容分類、序號跨專案固定（`NN-lower-kebab`）、lower-kebab 檔名、Project ID 轉目錄名稱。 | proposed；ProjectSchema 自身已採用，待其他專案驗證 | future MINOR |
