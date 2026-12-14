@@ -6,15 +6,17 @@ ProjectSchema 是專案治理規範中心，用來保存跨專案共用的目錄
 
 ## 固定入口
 
-目前通用規則檔固定放置於本目錄：
+目前通用規則檔固定放置於：
 
 ```text
-ProjectSchema-v0.3.0.md
+01-releases/ProjectSchema-v0.3.0.md
 ```
 
 所有其他專案進行 intake、audit、整理與整改時，應以此檔案作為通用規則來源，避免誤用 `C:\Project` 根目錄或其他專案中的暫存版本。
 
-歷史版本應保留，不得就地覆寫已發布版本。若正式規則有任何發布後修訂，應依下列版本政策新增 `ProjectSchema-vMAJOR.MINOR.PATCH.md`；若屬 `MAJOR` 或 `MINOR` 變更，並應在 `PROJECT-LIST.md` 與 `schema-sync/` 中標記受影響專案的同步狀態。
+所有已發布版本統一放在 `01-releases/`。2026-12-14 之前，版本檔位於 ProjectSchema 根目錄；其他專案若仍引用 `ProjectSchema\ProjectSchema-vX.Y.md`，應改為 `ProjectSchema\01-releases\ProjectSchema-vX.Y.md`。
+
+歷史版本應保留，不得就地覆寫已發布版本。若正式規則有任何發布後修訂，應依下列版本政策新增 `ProjectSchema-vMAJOR.MINOR.PATCH.md`；若屬 `MAJOR` 或 `MINOR` 變更，並應在 `PROJECT-LIST.md` 與 `06-schema-sync/` 中標記受影響專案的同步狀態。
 
 ## 版本政策
 
@@ -36,7 +38,7 @@ Feedback、case study、登記表或其他治理紀錄的狀態校正，如果�
 
 1. 先判斷變更是否修改正式 ProjectSchema 規則；若否，只作治理紀錄維護。
 2. 若修改正式規則，判斷屬於 `PATCH`、`MINOR` 或 `MAJOR`，並建立新版本檔，不覆寫舊版。
-3. `MAJOR` 或 `MINOR` 發布時，必須建立 `schema-sync/` 通知，列出變更、適用條件、受影響專案、必要動作與完成證據。
+3. `MAJOR` 或 `MINOR` 發布時，必須建立 `06-schema-sync/` 通知，列出變更、適用條件、受影響專案、必要動作與完成證據。
 4. `PATCH` 可記錄修訂摘要，但不得將既有專案標記為 `needs-review`。
 5. 只有確認受影響且尚未完成相容性檢查的專案，才標記為 `needs-review`；不得因版本發布而機械式標記所有專案。
 6. 同步完成後，更新 `PROJECT-LIST.md` 的採用系列、最後驗證日期、驗證狀態與證據連結。
@@ -63,39 +65,62 @@ ProjectSchema 不保存：
 
 ## 目錄配置
 
+一級目錄依治理生命週期編號：規範 → 導入範本 → 回饋 → 案例 → 草案 → 同步。
+
 ```text
 ProjectSchema/
 |-- README.md
-|-- ProjectSchema-v0.3.0.md
-|-- ProjectSchema-v0.2.md
-|-- ProjectSchema-v0.1.md
-|-- ProjectSchema-v0.0.md
 |-- PROJECT-LIST.md
-|-- case-studies/
-|   `-- <project-id>/
-|-- project-feedback/
-|   `-- <project-id>/
-|-- schema-sync/
-`-- templates/
+|-- 01-releases/
+|   `-- ProjectSchema-vMAJOR.MINOR.PATCH.md
+|-- 02-templates/
+|-- 03-project-feedback/
+|   |-- <project-folder>/
+|   `-- cross-project/
+|-- 04-case-studies/
+|   `-- <project-folder>/
+|-- 05-drafts/            (有內容時才建立)
+`-- 06-schema-sync/
+    `-- vMAJOR.MINOR.PATCH-sync-notice.md
 ```
 
 | 路徑 | 用途 |
 |---|---|
-| `ProjectSchema-v0.3.0.md` | 目前治理規範；新增 Firmware Product Workspace 與 Vendor Resources 規則。 |
-| `ProjectSchema-v0.2.md` | 歷史發布版，供仍採用 v0.2 的專案追溯。 |
-| `ProjectSchema-v0.1.md` | 歷史發布版，供仍採用 v0.1 的專案追溯。 |
-| `ProjectSchema-v0.0.md` | 歷史發布版，供仍採用 v0.0 的專案追溯。 |
 | `PROJECT-LIST.md` | 採用 ProjectSchema 的專案登記與驗證狀態。 |
-| `project-feedback/` | 從各專案整改、導入或事故中回收的規範修訂建議。 |
-| `case-studies/` | 只保存治理案例、audit、整改計畫與決策紀錄；不得放入專案 artifact。 |
-| `schema-sync/` | ProjectSchema 升版時給既有專案的同步通知與相容性檢查清單。 |
-| `templates/` | 可複用的 intake、feedback、case study 範本。 |
+| `01-releases/` | 正式發布的治理規範。`ProjectSchema-v0.3.0.md` 為目前版本；`v0.2`、`v0.1`、`v0.0` 為歷史發布版，供仍採用該系列的專案追溯。已發布檔案不得覆寫。 |
+| `02-templates/` | 可複用的 intake、feedback、`PROJECT-FILE.md`、Vendor Resources 與 migration 範本。 |
+| `03-project-feedback/` | 從各專案整改、導入或事故中回收的規範修訂建議；跨專案提案放在 `cross-project/`。 |
+| `04-case-studies/` | 只保存治理案例、audit、整改計畫與決策紀錄；不得放入專案 artifact。 |
+| `05-drafts/` | 下一版規範草案；草案發布後移入 `01-releases/`。目前無內容，未建立。 |
+| `06-schema-sync/` | ProjectSchema 升版時給既有專案的同步通知與相容性檢查清單。 |
+
+## 命名規則
+
+ProjectSchema 本身依下列規則命名，並作為其他專案的參考風格（提案見 [folder-and-file-naming-2026-12-14.md](03-project-feedback/cross-project/folder-and-file-naming-2026-12-14.md)；在納入正式版本前，對其他專案只是建議，不構成合規義務）。
+
+| 對象 | 規則 | 範例 |
+|---|---|---|
+| 一級目錄 | `NN-lower-kebab`，兩位數序號依生命週期排列。 | `01-releases/`、`04-vendor-resources/` |
+| 序號 | 序號代表固定角色：沒有內容的目錄可以不建立，但不得因此重新編號；已退役的序號不得重複使用。 | AmebaPro2 未建立 `02-requirements/`，仍保留 `03-hardware/` |
+| 二級以下目錄 | `lower-kebab`，不加序號。 | `cross-project/`、`evidence/` |
+| 專案目錄 | 由 Project ID 轉換：全部小寫，`_` 改為 `-`。Project ID 本身不改。 | `POC_Inductance_KB` → `poc-inductance-kb/` |
+| 一般文件 | `lower-kebab.md`。 | `audit-report.md` |
+| 有日期的紀錄 | `<topic>-YYYY-MM-DD.md`，日期放在檔名結尾。 | `intake-2026-11-10.md` |
+| 依時間排序的證據目錄 | `YYYY-MM-DD-<topic>/`，日期放在開頭，方便按時間排序。 | `2026-11-10-v1-hub8735/` |
+| 根目錄入口檔 | 全大寫 kebab，限少數固定入口。 | `README.md`、`PROJECT-LIST.md`、`PROJECT-FILE.md`、`CLAUDE.md`、`AGENTS.md` |
+| 識別字型檔名 | 版本檔、廠商原始檔名或工具要求的檔名保留原樣，不套用 lower-kebab。 | `ProjectSchema-v0.3.0.md`、vendor SDK zip、`Cargo.toml` |
+
+共通要求：
+
+- 路徑只使用 ASCII 小寫字母、數字與 `-`；不使用空白、底線或中文。
+- 每個一級目錄提供 `README.md`，說明用途與收納邊界。
+- 原始碼樹（例如 firmware repo、Rust crate、Flutter app）依其語言或工具生態的慣例命名，不套用本規則。
 
 ## 修訂循環
 
 1. 專案導入 ProjectSchema。
 2. 專案執行 intake、audit 或整改。
-3. 將可泛化的問題寫入 `project-feedback/`。
+3. 將可泛化的問題寫入 `03-project-feedback/`。
 4. 檢討後更新 ProjectSchema 規範或產生新版草案。
 5. 使用 `PROJECT-LIST.md` 回查受影響專案。
 6. 重新驗證相容性並更新採用狀態。
@@ -120,7 +145,7 @@ Project Schema : v0.3
 ProjectSchema 的規範定義於：
 
 ```text
-ProjectSchema-vMAJOR.MINOR.PATCH.md
+01-releases/ProjectSchema-vMAJOR.MINOR.PATCH.md
 ```
 
 既有 `ProjectSchema-v0.0.md`、`ProjectSchema-v0.1.md`、`ProjectSchema-v0.2.md` 為歷史兩段式檔名；自 `ProjectSchema-v0.3.0.md` 起使用完整三段式檔名。不同 `MAJOR.MINOR` 系列間的規範可能不同，專案可依需求逐步升級；同系列 `PATCH` 不改變採用義務。

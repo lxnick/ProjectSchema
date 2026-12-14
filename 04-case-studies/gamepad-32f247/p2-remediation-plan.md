@@ -2,7 +2,7 @@
 
 - 目標專案：`C:\Project\gamepad-32f247`
 - 更新時間：2026-07-09 20:30:00 +08:00
-- 狀態：已完成並納入後續整改基準；本文件為歷史計畫與執行快照。仍未決事項以 `P2-Decision-List.md` 為準。
+- 狀態：已完成並納入後續整改基準；本文件為歷史計畫與執行快照。仍未決事項以 `p2-decision-list.md` 為準。
 
 下列 staged／尚未 commit 敘述記錄的是 2026-07-09 當時的執行現場，不代表目前 working tree 狀態。
 
@@ -39,8 +39,8 @@
    - `artifacts-index/firmware.md`
    - `artifacts-index/vendor.md`
 2. 已對 release archives、firmware archives、vendor downloads 記錄 size、SHA-256、路徑與處置建議。
-3. 已更新 `Cleanup-Log.md` 記錄 P2 執行情況。
-4. 已產出 `P2-Decision-List.md`，列出需要 Project Owner 判斷的項目。
+3. 已更新 `cleanup-log.md` 記錄 P2 執行情況。
+4. 已產出 `p2-decision-list.md`，列出需要 Project Owner 判斷的項目。
 
 ## 4. 暫不執行項目
 

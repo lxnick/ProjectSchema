@@ -8,16 +8,16 @@
 
 | 文件 | 用途 |
 |---|---|
-| `Audit-Report.md` | 初始 audit 報告。 |
-| `P1-Remediation-Plan.md` | 已完成；P1 Git 邊界整改歷史計畫。 |
-| `P1-Decision-List.md` | 已完成；P1 Project Owner 歷史決策紀錄。 |
-| `P1-Git-Boundary-Inventory.md` | 歷史盤點；P1 Git 邊界基準。 |
-| `P2-Remediation-Plan.md` | 已完成；P2 release、工具與 artifact 整理歷史計畫。 |
-| `P2-Decision-List.md` | 部分待決；P2 Project Owner 決策紀錄與現行未決事項。 |
-| `Architecture-Review.md` | 歷史基準；專案架構與路徑配置檢討。 |
-| `Model-Restructure-Plan.md` | Phase 1–5 已完成、Phase 6 延後；模範化組織重構計畫。 |
-| `Restructure-Workplan.md` | Phase 0–5 已完成、Phase 6 延後；分階段整改工作計畫。 |
-| `Cleanup-Log.md` | 現行主要執行與驗證紀錄。 |
+| `audit-report.md` | 初始 audit 報告。 |
+| `p1-remediation-plan.md` | 已完成；P1 Git 邊界整改歷史計畫。 |
+| `p1-decision-list.md` | 已完成；P1 Project Owner 歷史決策紀錄。 |
+| `p1-git-boundary-inventory.md` | 歷史盤點；P1 Git 邊界基準。 |
+| `p2-remediation-plan.md` | 已完成；P2 release、工具與 artifact 整理歷史計畫。 |
+| `p2-decision-list.md` | 部分待決；P2 Project Owner 決策紀錄與現行未決事項。 |
+| `architecture-review.md` | 歷史基準；專案架構與路徑配置檢討。 |
+| `model-restructure-plan.md` | Phase 1–5 已完成、Phase 6 延後；模範化組織重構計畫。 |
+| `restructure-workplan.md` | Phase 0–5 已完成、Phase 6 延後；分階段整改工作計畫。 |
+| `cleanup-log.md` | 現行主要執行與驗證紀錄。 |
 
 ## 案例狀態
 

@@ -41,4 +41,4 @@ When vendor delivery includes both archive packages and extracted contents:
 
 ## ProjectSchema impact
 
-This feedback is incorporated into `ProjectSchema-v0.2.md`, `templates/project-file.md`, `templates/project-intake-checklist.md` and `schema-sync/ProjectSchema-v0.2-sync-notice.md`.
+This feedback is incorporated into `ProjectSchema-v0.2.md`, `02-templates/project-file.md`, `02-templates/project-intake-checklist.md` and `06-schema-sync/v0.2-sync-notice.md`.

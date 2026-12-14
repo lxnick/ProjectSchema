@@ -8,25 +8,25 @@
 - 專案應於自己的 `README.md` 明確標示 `Project Schema : vMAJOR.MINOR`，代表採用該相容系列；此表的「採用版本」應與該標示一致。
 - 若 audit、同步或合規驗證需要精確重現，應在備註或對應證據文件記錄實際檢查的完整 `vMAJOR.MINOR.PATCH` revision。歷史兩段版本 `vX.Y` 等同 `vX.Y.0`。
 - ProjectSchema 改版後，專案重新驗證相容性時更新『最後驗證日期』與『驗證狀態』。
-- ProjectSchema 發布 `MAJOR` 或 `MINOR` 更新後，確認受影響但尚未驗證的專案不得直接改採用版本；應先在備註或 `schema-sync/` 中標記 `needs-review`。`PATCH` 更新不得改變專案義務或合規判定，因此不要求重新驗證。
+- ProjectSchema 發布 `MAJOR` 或 `MINOR` 更新後，確認受影響但尚未驗證的專案不得直接改採用版本；應先在備註或 `06-schema-sync/` 中標記 `needs-review`。`PATCH` 更新不得改變專案義務或合規判定，因此不要求重新驗證。
 - 專案停用或不再遵循時，狀態改為 `retired`，**保留列**以維持歷史，不要刪除。
 
 ## 登記表
 
 | Project ID | 專案名稱 | Repository 路徑 | Owner | 採用版本 | 最後驗證日期 | 驗證狀態 | 備註 |
 |---|---|---|---|---|---|---|---|
-| ble_6axis_imu | BLE 6-Axis IMU Toolset | `C:\Project\BLE-6axis-Imu` | Nick | v0.0 | 2026-09-02 | partial | 已依角色分類 root `product/` 文件至 `docs/hardware/`、`docs/architecture/`、`docs/verification/` 與 `docs/engineering-notes/`，並在 PROJECT.md 定義目錄責任；見 [document-classification-2026-09-02.md](project-feedback/ble_6axis_imu/document-classification-2026-09-02.md)。受 v0.1 文件責任分類與 v0.2 `PROJECT-FILE.md` 規則影響，需依同步通知重新檢查後再升版。 |
-| gamepad_32f247 | Gamepad 32F247 / AT2526 | `C:\Project\gamepad-32f247` | Nick | v0.0 | 2026-09-14 | partial | 已完成 P1-P5 模範化組織重構，主要分支為 `restructure/model-layout`；案例紀錄見 [case-studies/gamepad-32f247](case-studies/gamepad-32f247/README.md)。受 v0.1 Project intake、source evidence、artifact boundary 與 v0.2 `PROJECT-FILE.md` 規則影響，需同步檢查後再升版。 |
-| POC_Inductance_KB | POC Inductance Keyboard | `C:\Project\POC_Inductance_KB` | Nick | v0.1 | 2026-09-14 | partial | 已完成 Initial intake、checksum、source evidence／canonical／artifact 分流與第一批正式歸檔；機密交付物存於專案 ignored `local-artifacts/`，Claude 一般資料歸為 engineering research。完整 audit 尚待執行。見 [project-intake-file-structure-2026-09-13.md](project-feedback/POC_Inductance_KB/project-intake-file-structure-2026-09-13.md)。受 v0.2 `PROJECT-FILE.md` 規則影響，需補建索引後再升版。 |
+| ble_6axis_imu | BLE 6-Axis IMU Toolset | `C:\Project\BLE-6axis-Imu` | Nick | v0.0 | 2026-09-02 | partial | 已依角色分類 root `product/` 文件至 `docs/hardware/`、`docs/architecture/`、`docs/verification/` 與 `docs/engineering-notes/`，並在 PROJECT.md 定義目錄責任；見 [document-classification-2026-09-02.md](03-project-feedback/ble-6axis-imu/document-classification-2026-09-02.md)。受 v0.1 文件責任分類與 v0.2 `PROJECT-FILE.md` 規則影響，需依同步通知重新檢查後再升版。 |
+| gamepad_32f247 | Gamepad 32F247 / AT2526 | `C:\Project\gamepad-32f247` | Nick | v0.0 | 2026-09-14 | partial | 已完成 P1-P5 模範化組織重構，主要分支為 `restructure/model-layout`；案例紀錄見 [04-case-studies/gamepad-32f247](04-case-studies/gamepad-32f247/README.md)。受 v0.1 Project intake、source evidence、artifact boundary 與 v0.2 `PROJECT-FILE.md` 規則影響，需同步檢查後再升版。 |
+| POC_Inductance_KB | POC Inductance Keyboard | `C:\Project\POC_Inductance_KB` | Nick | v0.1 | 2026-09-14 | partial | 已完成 Initial intake、checksum、source evidence／canonical／artifact 分流與第一批正式歸檔；機密交付物存於專案 ignored `local-artifacts/`，Claude 一般資料歸為 engineering research。完整 audit 尚待執行。見 [project-intake-file-structure-2026-09-13.md](03-project-feedback/poc-inductance-kb/project-intake-file-structure-2026-09-13.md)。受 v0.2 `PROJECT-FILE.md` 規則影響，需補建索引後再升版。 |
 | amebapro2_fw | AmebaPro2 Firmware (HUB-8735 / AMB82-mini) | Product Root `C:\Project\AmebaPro2`；Firmware repo WSL `/home/nick/work/sdk-ameba-v9.6b`（GitHub `git@github.com:lxnick/sdk-ameba-v9.6b.git`） | Nick | v0.2 | 2026-11-10 | pending | 由 Project Owner 主動提出並授權首次登記。2026-11-10 依 v0.3.0 執行首次 intake：建立 Product Root 骨架與 `PROJECT-FILE.md`、Vendor Resources 索引（原廠 SDK zip 已驗證 = firmware repo root commit）；Toolchain 進 Git（F1）等落差記錄於 Product Root `01-management/intake-2026-11-10.md`，v0.3 同步仍 `needs-review`。AMB82-mini 燒錄／UART 已實機驗證（手動 BOOT／RESET + `uartfwburn -U`；原登記的軟體 auto-download 說法經實測不成立，已更正）。HUB-8735 模組板規劃用 FirmwareFramework [`relay-control`](../FirmwareFramework/projects/amebapro2_fw/) 自動化 download mode，尚待 relay 到貨。 |
 
 ## 版本同步通知
 
 | ProjectSchema 版本 | 發布日期 | 同步通知 | 受影響專案 |
 |---|---|---|---|
-| v0.3.0 | 2026-11-09 | [ProjectSchema-v0.3.0-sync-notice.md](schema-sync/ProjectSchema-v0.3.0-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB`, `amebapro2_fw` |
-| v0.2 | 2026-09-17 | [ProjectSchema-v0.2-sync-notice.md](schema-sync/ProjectSchema-v0.2-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB` |
-| v0.1 | 2026-09-14 | [ProjectSchema-v0.1-sync-notice.md](schema-sync/ProjectSchema-v0.1-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB` |
+| v0.3.0 | 2026-11-09 | [v0.3.0-sync-notice.md](06-schema-sync/v0.3.0-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB`, `amebapro2_fw` |
+| v0.2 | 2026-09-17 | [v0.2-sync-notice.md](06-schema-sync/v0.2-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB` |
+| v0.1 | 2026-09-14 | [v0.1-sync-notice.md](06-schema-sync/v0.1-sync-notice.md) | `ble_6axis_imu`, `gamepad_32f247`, `POC_Inductance_KB` |
 
 ## 驗證狀態定義
 

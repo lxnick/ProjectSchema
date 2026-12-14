@@ -4,6 +4,8 @@
 
 Feedback 是規範演進的來源，不是專案備份區。若回饋需要提及專案檔案，應描述檔案角色、路徑、分類問題與治理判斷，不應複製專案 artifact 本體。
 
+各專案的回饋放在由 Project ID 轉換的目錄（全部小寫，`_` 改為 `-`），例如 `POC_Inductance_KB` → `poc-inductance-kb/`。不屬於單一專案的跨專案提案放在 `cross-project/`。
+
 ## 回饋處理原則
 
 1. 先保留原始觀察，再抽象成可泛化規則。
@@ -13,7 +15,7 @@ Feedback 是規範演進的來源，不是專案備份區。若回饋需要提�
 
 ## 執行問題回饋流程
 
-專案使用 ProjectSchema 通用範本時，若遇到規則不清、分類衝突、無法安全完成或完成標準不合理，應先停止具有風險的操作，並在 `project-feedback/<project-id>/` 建立 feedback。完整操作 log 與 artifact 留在原專案；ProjectSchema 只保存可泛化問題、精簡證據、治理決策、暫行處置及版本影響。
+專案使用 ProjectSchema 通用範本時，若遇到規則不清、分類衝突、無法安全完成或完成標準不合理，應先停止具有風險的操作，並在 `03-project-feedback/<project-folder>/` 建立 feedback。完整操作 log 與 artifact 留在原專案；ProjectSchema 只保存可泛化問題、精簡證據、治理決策、暫行處置及版本影響。
 
 新 feedback 以 `proposed` 登錄。ProjectSchema review 後應回覆決策狀態、專案可採用的暫行處置、是否需要修改範本或升版，以及受影響專案的同步方式。專案再將該回覆記錄回自己的 migration result。
 
@@ -26,3 +28,4 @@ Feedback 是規範演進的來源，不是專案備份區。若回饋需要提�
 | `POC_Inductance_KB` | OM6627 廠商資料整理回饋：新增 `PROJECT-FILE.md` 作為常用檔案索引。 | accepted | v0.2 |
 | cross-project firmware governance | Product Root／Firmware repository 分層、Git 外 Vendor Resources、原始包備存與 CI 定位。 | accepted；待各專案驗證 | v0.3.0 |
 | cross-project firmware governance | Product Root lower-kebab 路徑、固定生命週期入口與通用 migration template。 | proposed；待 Firmware 專案實作驗證 | future MINOR |
+| cross-project governance | 資料夾與檔案命名規則：`NN-lower-kebab` 一級目錄、lower-kebab 檔名、Project ID 轉目錄名稱。 | proposed；ProjectSchema 自身已採用，待其他專案驗證 | future MINOR |

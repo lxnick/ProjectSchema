@@ -4,7 +4,7 @@
 - 計畫日期：2026-07-11
 - 計畫位置：`C:\Project\ProjectSchema`
 - 前置狀態：`gamepad-32f247` 已完成第一輪 P1/P2 清理並 commit：`e3c96ca chore: organize project artifacts and docs`
-- 本計畫性質：歷史整改計畫。Phase 1 至 Phase 5 已完成，執行與驗證結果見 `Cleanup-Log.md`；Phase 6 firmware source path 調整仍延後，須經 Project Owner 驗證。
+- 本計畫性質：歷史整改計畫。Phase 1 至 Phase 5 已完成，執行與驗證結果見 `cleanup-log.md`；Phase 6 firmware source path 調整仍延後，須經 Project Owner 驗證。
 
 ## 1. 重構願景
 

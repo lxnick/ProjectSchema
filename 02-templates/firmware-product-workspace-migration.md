@@ -147,10 +147,10 @@ C:\Project\<lower-kebab-name>\
 若執行中發現可能影響其他專案的問題，應另外提交精簡 feedback 至：
 
 ```text
-ProjectSchema/project-feedback/<project-id>/<YYYY-MM-DD>-<topic>.md
+ProjectSchema/03-project-feedback/<project-folder>/<topic>-<YYYY-MM-DD>.md
 ```
 
-Feedback 使用 `templates/project-feedback.md`，至少說明：
+Feedback 使用 `02-templates/project-feedback.md`，至少說明：
 
 1. 發生問題的 migration phase 與適用規則。
 2. 預期行為與實際結果。

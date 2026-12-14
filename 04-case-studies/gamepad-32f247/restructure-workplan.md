@@ -8,7 +8,7 @@
   - `ProjectSchema-v0.0.md`
 - 起始基準 commit：`e3c96ca chore: organize project artifacts and docs`
 - 原則：分階段、可驗收、可回復；firmware source path 不在未驗證前搬移。
-- 狀態：歷史工作計畫。Phase 0 至 Phase 5 已完成，結果見 `Cleanup-Log.md`；Phase 6 維持延後。
+- 狀態：歷史工作計畫。Phase 0 至 Phase 5 已完成，結果見 `cleanup-log.md`；Phase 6 維持延後。
 
 ## 1. 工作願景
 
