@@ -2,7 +2,7 @@
 
 Date: 2026-12-14
 Project ID: cross-project governance
-Feedback status: proposed for a future MINOR release
+Feedback status: accepted — incorporated into ProjectSchema v1.0.0 (MAJOR)
 Source: ProjectSchema 自身目錄整改；命名風格參考 AmebaPro2 Product Root（`amebapro2_fw`）
 
 ## Problem observed
@@ -57,4 +57,8 @@ ProjectSchema 自身是治理中心，一級目錄依治理流程編號（`01-re
 
 ## ProjectSchema impact
 
-若驗證通過，此提案會新增專案命名要求，屬於 MINOR 版本變更，不得回寫已發布的 v0.3.0。
+原評估為 MINOR；最終因要求既有專案遷移，於 v1.0.0（MAJOR）發布，未回寫已發布的 v0.3.0。
+
+## Decision（2026-12-14）
+
+Project Owner 決定不等待其他專案先行驗證，直接將本提案與 `08-software/`、新增的 `09-design/` 納入 ProjectSchema v1.0.0。因要求所有專案遷移，依版本政策列為 MAJOR。上方 Validation required 改由 v1.0.0 同步過程驗證，第一個遷移專案為 `POC_Inductance_KB`；遷移中發現的問題以新 feedback 回報，必要時發布 v1.0.x PATCH 或 v1.1.0。

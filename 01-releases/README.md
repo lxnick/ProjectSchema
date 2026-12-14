@@ -4,7 +4,8 @@
 
 | 檔案 | 狀態 |
 |---|---|
-| `ProjectSchema-v0.3.0.md` | 目前版本；新增 Firmware Product Workspace 與 Vendor Resources 規則。 |
+| `ProjectSchema-v1.0.0.md` | 目前版本（MAJOR）；所有專案改用 `01`–`09` 序號內容分類目錄與命名規則。 |
+| `ProjectSchema-v0.3.0.md` | 歷史發布版；Firmware Product Workspace 與 Vendor Resources 規則。 |
 | `ProjectSchema-v0.2.md` | 歷史發布版（等同 `v0.2.0`）。 |
 | `ProjectSchema-v0.1.md` | 歷史發布版（等同 `v0.1.0`）。 |
 | `ProjectSchema-v0.0.md` | 歷史發布版（等同 `v0.0.0`）。 |

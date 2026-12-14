@@ -1,20 +1,27 @@
 # Project Intake Checklist
 
-此清單用於正式 audit 或整改前，確認 Product Root、repository root、來源資料與 Git 邊界。未完成 intake 前，不應移動、刪除或重新分類專案檔案。
+此清單用於正式 audit 或整改前，確認 Project Root、repository root、來源資料、Git 邊界與目錄分類差異。未完成 intake 前，不應移動、刪除或重新分類專案檔案。
 
 ## P0 Root Confirmation
 
-- [ ] 已分別確認絕對 `product-root` 與 `firmware-repository-root`；若兩者相同也已記錄。
+- [ ] 已分別確認絕對 `project-root` 與 Git repository root（Firmware 專案為 `firmware-repository-root`）；若兩者相同也已記錄。
 - [ ] 已確認該路徑不是空目錄、錯誤 workspace、暫存目錄或同名替身。
-- [ ] 已記錄 Firmware Git repository 狀態，並確認 Product Root 是否另有版本控制。
+- [ ] 已記錄 Git repository 狀態（branch、HEAD、working tree 是否乾淨），並確認 Project Root 是否另有版本控制。
 - [ ] 已確認是否存在遠端 repository。
+
+## Project Layout
+
+- [ ] 已列出目前一級目錄，並對照 ProjectSchema 第 10 節序號內容分類（`01-management` 至 `09-design`）。
+- [ ] 已為每個不符合的一級目錄提出目標序號目錄；無法歸類者已列為待決。
+- [ ] 已盤點引用舊路徑的 build script、CI、文件、`PROJECT-FILE.md` 與 agent 設定（`AGENTS.md`、`CLAUDE.md`、`.agents/skills/`、`.claude/skills/`）。
+- [ ] 已依 `02-templates/project-layout-migration.md` 建立 path map。
 
 ## Vendor Resources
 
 - [ ] 已盤點日常使用的 SoC SDK、燒錄／偵錯工具、IC／模組 datasheet、reference manual 與 application note。
-- [ ] `vendor-resources/` 位於 Firmware Git repository 外；沒有透過 tracked payload、junction 或個人絕對路徑混入 Git。
+- [ ] `04-vendor-resources/` 的 payload 不進 Git（位於獨立 firmware repository 外，或在 Project Root repository 中被 ignore）；沒有透過 tracked payload、junction 或個人絕對路徑混入 Git。
 - [ ] Firmware repository 已建立 dependency manifest，記錄資源 ID、版本、SHA-256、用途與邏輯相對位置。
-- [ ] 原始 ZIP、7z、installer 與 historical package 已規劃移至備存媒體，Product Root 只保留日常工作集。
+- [ ] 原始 ZIP、7z、installer 與 historical package 已規劃移至備存媒體，Project Root 只保留日常工作集。
 - [ ] 原始包移除工作區副本前，已在備存目的端重新驗證 SHA-256。
 - [ ] 備存索引至少記錄原始檔名、SHA-256、備存媒體識別與相對路徑。
 - [ ] 本機與 CI 透過 `VENDOR_RESOURCES_ROOT` 或等效設定定位資源，不依賴提交至 Git 的個人絕對路徑。
@@ -26,7 +33,7 @@
 - [ ] 已標記 vendor 提供文件或 SDK。
 - [ ] 已標記 email、對話紀錄、交付壓縮包與展開目錄的關係。
 - [ ] 廠商或客戶交付若同時包含壓縮檔與解壓內容，已記錄原始壓縮檔的保存位置與 checksum。
-- [ ] 解出的文件已依類型規劃歸檔位置，不長期留在 Temp、下載目錄或專案 root。
+- [ ] 解出的文件已依內容規劃歸入對應序號目錄，不長期留在 Temp、下載目錄或專案 root。
 
 ## Project File Index
 

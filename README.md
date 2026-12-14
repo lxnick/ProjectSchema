@@ -9,7 +9,7 @@ ProjectSchema 是專案治理規範中心，用來保存跨專案共用的目錄
 目前通用規則檔固定放置於：
 
 ```text
-01-releases/ProjectSchema-v0.3.0.md
+01-releases/ProjectSchema-v1.0.0.md
 ```
 
 所有其他專案進行 intake、audit、整理與整改時，應以此檔案作為通用規則來源，避免誤用 `C:\Project` 根目錄或其他專案中的暫存版本。
@@ -65,7 +65,7 @@ ProjectSchema 不保存：
 
 ## 目錄配置
 
-ProjectSchema 是治理中心，其內容本身就是治理流程的產出，因此一級目錄依治理流程編號：規範 → 導入範本 → 回饋 → 案例 → 草案 → 同步。一般專案的一級目錄則依內容分類編號，見下節「命名規則」。
+ProjectSchema 是治理中心，其內容本身就是治理流程的產出，因此一級目錄依治理流程編號：規範 → 導入範本 → 回饋 → 案例 → 草案 → 同步。一般專案的一級目錄則依內容分類編號，見下節「專案目錄與命名規則」。
 
 ```text
 ProjectSchema/
@@ -87,60 +87,36 @@ ProjectSchema/
 | 路徑 | 用途 |
 |---|---|
 | `PROJECT-LIST.md` | 採用 ProjectSchema 的專案登記與驗證狀態。 |
-| `01-releases/` | 正式發布的治理規範。`ProjectSchema-v0.3.0.md` 為目前版本；`v0.2`、`v0.1`、`v0.0` 為歷史發布版，供仍採用該系列的專案追溯。已發布檔案不得覆寫。 |
+| `01-releases/` | 正式發布的治理規範。`ProjectSchema-v1.0.0.md` 為目前版本；`v0.3.0`、`v0.2`、`v0.1`、`v0.0` 為歷史發布版，供仍採用該系列的專案追溯。已發布檔案不得覆寫。 |
 | `02-templates/` | 可複用的 intake、feedback、`PROJECT-FILE.md`、Vendor Resources 與 migration 範本。 |
 | `03-project-feedback/` | 從各專案整改、導入或事故中回收的規範修訂建議；跨專案提案放在 `cross-project/`。 |
 | `04-case-studies/` | 只保存治理案例、audit、整改計畫與決策紀錄；不得放入專案 artifact。 |
 | `05-drafts/` | 下一版規範草案；草案發布後移入 `01-releases/`。目前無內容，未建立。 |
 | `06-schema-sync/` | ProjectSchema 升版時給既有專案的同步通知與相容性檢查清單。 |
 
-## 命名規則
+## 專案目錄與命名規則
 
-下列規則供其他專案參考遵循；ProjectSchema 本身除一級目錄依治理流程編號外，也依此命名（提案見 [folder-and-file-naming-2026-12-14.md](03-project-feedback/cross-project/folder-and-file-naming-2026-12-14.md)；在納入正式版本前，對其他專案只是建議，不構成合規義務）。
+自 v1.0.0 起，所有專案的一級目錄與命名規則為正式規範，以規範本文為準：
 
-| 對象 | 規則 | 範例 |
-|---|---|---|
-| 一級目錄 | `NN-lower-kebab`，依**內容分類**切分，而非依專案生命週期或工作階段。 | `03-hardware/`、`04-vendor-resources/` |
-| 序號 | 同一序號在所有專案代表同一內容分類（見下表），讓使用者在任何專案都能用同一個序號找到同類資料。沒有該類內容的專案不建立該目錄，但不得因此重新編號；已退役的序號不得重複使用。 | AmebaPro2 未建立 `02-requirements/`，仍保留 `03-hardware/` |
-| 二級以下目錄 | `lower-kebab`，不加序號。 | `cross-project/`、`evidence/` |
-| 專案目錄 | 由 Project ID 轉換：全部小寫，`_` 改為 `-`。Project ID 本身不改。 | `POC_Inductance_KB` → `poc-inductance-kb/` |
-| 一般文件 | `lower-kebab.md`。 | `audit-report.md` |
-| 有日期的紀錄 | `<topic>-YYYY-MM-DD.md`，日期放在檔名結尾。 | `intake-2026-11-10.md` |
-| 依時間排序的證據目錄 | `YYYY-MM-DD-<topic>/`，日期放在開頭，方便按時間排序。 | `2026-11-10-v1-hub8735/` |
-| 根目錄入口檔 | 全大寫 kebab，限少數固定入口。 | `README.md`、`PROJECT-LIST.md`、`PROJECT-FILE.md`、`CLAUDE.md`、`AGENTS.md` |
-| 識別字型檔名 | 版本檔、廠商原始檔名或工具要求的檔名保留原樣，不套用 lower-kebab。 | `ProjectSchema-v0.3.0.md`、vendor SDK zip、`Cargo.toml` |
+- 一級目錄：[`ProjectSchema-v1.0.0.md`](01-releases/ProjectSchema-v1.0.0.md) 第 10 節「Project Layout：序號內容分類目錄」。
+- 命名規則：同檔第 4.5 節。
+- 既有專案遷移：同檔第 10.3 節與 [`02-templates/project-layout-migration.md`](02-templates/project-layout-migration.md)。
 
-### 一般專案的一級分類
+一級目錄依**內容分類**切分，同一序號在所有專案代表同一類資料：
 
-以下分類為 `01-releases/ProjectSchema-v0.3.0.md` Firmware Product Workspace 定義的一級目錄，AmebaPro2 Product Root 為實作範例；各分類的詳細收納與排除內容見 [`02-templates/firmware-product-workspace-migration.md`](02-templates/firmware-product-workspace-migration.md)。分類回答的是「這份資料是什麼」，不是「現在做到哪個階段」；例如 intake 或 audit 不論在哪個階段產生，都放 `01-management/`。
+| 序號目錄 | 內容分類 |
+|---|---|
+| `01-management/` | 專案管理與決策 |
+| `02-requirements/` | 需求與規格 |
+| `03-hardware/` | 專案硬體真相 |
+| `04-vendor-resources/` | 日常 Vendor 工作集（payload 不進 Git） |
+| `05-firmware/` | Firmware source |
+| `06-verification/` | 驗證與品質證據 |
+| `07-releases/` | 正式版本與交付 |
+| `08-software/` | 專案自行開發的軟體，每個應用程式一個 `<app-name>/` |
+| `09-design/` | 技術設計：architecture、FSM、protocol、engineering notes |
 
-| 序號目錄 | 內容分類 | 收納內容 |
-|---|---|---|
-| `01-management/` | 專案管理與決策 | intake、audit、meeting、schedule、decision、handover。 |
-| `02-requirements/` | 需求與規格 | customer source、canonical requirements、interface／compliance requirements。 |
-| `03-hardware/` | 專案硬體真相 | schematic、PCB source、pin definition、接線、manufacturing note。 |
-| `04-vendor-resources/` | Git 外日常 Vendor 工作集 | 展開 SDK、常用工具、datasheet、manual、EVB／module 文件與索引。 |
-| `05-firmware/` | Firmware Git repository | firmware repository 本體，或 repository 不在本機路徑時的入口指引。 |
-| `06-verification/` | 驗證與品質證據 | test plan、test case、report、acceptance、evidence。 |
-| `07-releases/` | 正式版本入口 | release note、manifest、checksum、artifact locator。 |
-| `08-software/` | 專案自行開發的 PC／host／mobile 軟體 | 每個應用程式一個子目錄 `08-software/<app-name>/`，內含 source、tests、build script 與該軟體文件。 |
-
-`01` 至 `07` 由 v0.3.0 正式定義；`08-software/` 由 Project Owner 於 2026-12-14 確定配號，在納入下一版正式規範前屬於命名提案的一部分。
-
-`08-software/` 規則：
-
-- 收納專案自行開發、搭配產品使用的軟體，例如 PC logger、量產或測試工具、上位機 UI、mobile app。
-- 每個應用程式一個子目錄，以應用程式名稱命名，例如 `08-software/pc-logger/`；子目錄內部結構依該軟體的語言或工具生態慣例。
-- 不收納 build output、`dist/`、installer 或 release package（依 artifact 規則存放，正式版本由 `07-releases/` 記錄位置）；不收納廠商提供的工具（放 `04-vendor-resources/`）。
-- 軟體若是獨立 Git repository 且不在本機路徑下，比照 `05-firmware/` 放入口指引。
-
-其他尚未配號的分類（例如 documentation）待專案提出回饋後統一配號，不得各自挪用既有序號表示不同分類。
-
-共通要求：
-
-- 路徑只使用 ASCII 小寫字母、數字與 `-`；不使用空白、底線或中文。
-- 每個一級目錄提供 `README.md`，說明用途與收納邊界。
-- 原始碼樹（例如 firmware repo、Rust crate、Flutter app）依其語言或工具生態的慣例命名，不套用本規則。
+ProjectSchema 本身遵循 v1.0.0 第 4.5 節的命名規則；一級目錄依治理流程編號，是治理中心的特例。
 
 ## 修訂循環
 
@@ -165,7 +141,7 @@ ProjectSchema 採用版本管理。
 每個專案應於自己的 `README.md` 中明確標示：
 
 ```text
-Project Schema : v0.3
+Project Schema : v1.0
 ```
 
 ProjectSchema 的規範定義於：

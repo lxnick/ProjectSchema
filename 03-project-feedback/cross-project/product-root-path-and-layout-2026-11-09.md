@@ -2,7 +2,7 @@
 
 Date: 2026-11-09
 Project ID: cross-project firmware governance
-Feedback status: proposed for a future MINOR release
+Feedback status: accepted (partially) — incorporated into ProjectSchema v1.0.0
 
 ## Problem observed
 
@@ -31,3 +31,9 @@ ProjectSchema v0.3.0 定義了 Product Root、Firmware repository 與 Vendor Res
 ## ProjectSchema impact
 
 若驗證通過，此提案會新增 Product Root 命名與固定內部路徑要求，屬於 MINOR 版本變更，不得回寫已發布的 v0.3.0。
+
+## Decision（2026-12-14）
+
+納入 v1.0.0：固定一級入口（擴充為 `01`–`09` 並適用所有專案）、Project ID 與目錄名稱映射、legacy 標記、通用 migration template（`02-templates/project-layout-migration.md`）、新 Project Root 建議 lower-kebab 且不加 `-product-root` 後綴。
+
+未納入正式規範：GitHub Firmware repository 命名 `<lower-kebab-name>-firmware` 僅保留為範本建議；Project ID 與 GitHub repository 名稱相關，既有 repository 不改名。`05-firmware` 不強制為獨立 Git repository，Project Root 本身是 Git repository 也合規。

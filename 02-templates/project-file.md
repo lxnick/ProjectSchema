@@ -8,7 +8,8 @@
 - 連結使用專案內相對路徑。
 - 文件完成歸檔、改名、移出 Git 或改由 artifact 管理後，必須同步更新。
 - 不連結使用者下載目錄、Temp、桌面暫存區或個人機器專屬路徑。
-- Product Root 與 Firmware repository 不同時，可使用以 Product Root 為基準的相對連結；不得寫入個人電腦絕對路徑。
+- Project Root 與 Firmware repository 不同時，可使用以 Project Root 為基準的相對連結；不得寫入個人電腦絕對路徑。
+- 常用檔案通常位於序號目錄，例如 datasheet 在 `04-vendor-resources/`、接線在 `03-hardware/`、release 在 `07-releases/`。
 
 ## 常用文件
 
@@ -42,6 +43,6 @@
 
 ## Vendor Resources
 
-| 資源 / 入口 | 用途 | Product Root 相對連結 | Vendor / Part | 版本 | SHA-256 / 索引 |
+| 資源 / 入口 | 用途 | Project Root 相對連結 | Vendor / Part | 版本 | SHA-256 / 索引 |
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |

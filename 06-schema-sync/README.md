@@ -6,6 +6,7 @@
 
 | 通知 | 發布日期 |
 |---|---|
+| `v1.0.0-sync-notice.md` | 2026-12-14 |
 | `v0.3.0-sync-notice.md` | 2026-11-09 |
 | `v0.2-sync-notice.md` | 2026-09-17 |
 | `v0.1-sync-notice.md` | 2026-09-14 |
